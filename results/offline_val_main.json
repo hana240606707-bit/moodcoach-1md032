@@ -1,0 +1,152 @@
+{
+  "model": "fine-tuned ResNet-18 (ImageNet init) \u2014 main model",
+  "created": "2026-12-20T15:02:34",
+  "script": "perception/train_main.py",
+  "config": {
+    "epochs_max": 10,
+    "patience": 3,
+    "batch": 32,
+    "lr": 0.0003,
+    "wd": 0.0001,
+    "optimizer": "AdamW + CosineAnnealingLR",
+    "augmentation": "RandomResizedCrop(0.85-1.0), HFlip, Rotation(8), ColorJitter(0.15)",
+    "class_weights": {
+      "happy": 0.8517,
+      "neutral": 0.8306,
+      "angry": 1.608
+    },
+    "seed": 42,
+    "loss": "CrossEntropyLoss(weight=class_weights)"
+  },
+  "n_train": 603,
+  "n_val": 129,
+  "best_epoch": 8,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.4057,
+      "val_accuracy": 0.8527,
+      "val_macro_f1": 0.8236,
+      "lr": 0.000293
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1803,
+      "val_accuracy": 0.8915,
+      "val_macro_f1": 0.88,
+      "lr": 0.000271
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1207,
+      "val_accuracy": 0.9147,
+      "val_macro_f1": 0.9092,
+      "lr": 0.000238
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0809,
+      "val_accuracy": 0.9225,
+      "val_macro_f1": 0.9158,
+      "lr": 0.000196
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0353,
+      "val_accuracy": 0.9302,
+      "val_macro_f1": 0.9231,
+      "lr": 0.00015
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.044,
+      "val_accuracy": 0.907,
+      "val_macro_f1": 0.8947,
+      "lr": 0.000104
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0314,
+      "val_accuracy": 0.9225,
+      "val_macro_f1": 0.9205,
+      "lr": 6.2e-05
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0137,
+      "val_accuracy": 0.9302,
+      "val_macro_f1": 0.9297,
+      "lr": 2.9e-05
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0173,
+      "val_accuracy": 0.9302,
+      "val_macro_f1": 0.9293,
+      "lr": 7e-06
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.007,
+      "val_accuracy": 0.9302,
+      "val_macro_f1": 0.9293,
+      "lr": 0.0
+    }
+  ],
+  "val": {
+    "accuracy": 0.9302,
+    "balanced_accuracy": 0.9299,
+    "macro_f1": 0.9297,
+    "per_class": {
+      "happy": {
+        "precision": 0.9412,
+        "recall": 0.96,
+        "f1": 0.9505,
+        "support": 50
+      },
+      "neutral": {
+        "precision": 0.9216,
+        "recall": 0.9038,
+        "f1": 0.9126,
+        "support": 52
+      },
+      "angry": {
+        "precision": 0.9259,
+        "recall": 0.9259,
+        "f1": 0.9259,
+        "support": 27
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "happy",
+        "neutral",
+        "angry"
+      ],
+      "rows_true_cols_pred": [
+        [
+          48,
+          2,
+          0
+        ],
+        [
+          3,
+          47,
+          2
+        ],
+        [
+          0,
+          2,
+          25
+        ]
+      ]
+    }
+  },
+  "train_same_transform_sanity": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0
+  },
+  "test_set_used": false,
+  "checkpoint": "checkpoints/final_3class.pt",
+  "elapsed_sec": 44.8
+}

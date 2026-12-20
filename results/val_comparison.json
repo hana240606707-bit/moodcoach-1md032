@@ -1,0 +1,24 @@
+{
+  "val_only": true,
+  "baseline_DINOv3_frozen_logreg": {
+    "accuracy": 0.9225,
+    "macro_f1": 0.9158,
+    "balanced_accuracy": 0.9057,
+    "per_class_recall": {
+      "happy": 0.96,
+      "neutral": 0.9423,
+      "angry": 0.8148
+    }
+  },
+  "main_resnet18_finetuned": {
+    "accuracy": 0.9302,
+    "macro_f1": 0.9297,
+    "balanced_accuracy": 0.9299,
+    "per_class_recall": {
+      "happy": 0.96,
+      "neutral": 0.9038,
+      "angry": 0.9259
+    }
+  },
+  "winner_on_val_macro_f1": "main_resnet18_finetuned"
+}

@@ -1,0 +1,13 @@
+{
+  "model": "facebook/dinov3-vits16plus-pretrain-lvd1689m",
+  "device": "cuda",
+  "dtype": "float32",
+  "n_rows": 866,
+  "dim": 384,
+  "row_order": "same as data/manifest_3class.csv (866 rows)",
+  "extraction": "AutoImageProcessor + AutoModel; out.pooler_output (CLS) ; batch 32; no augmentation; inference_mode",
+  "sha256_16": "770eaa76144a21b1",
+  "created": "2026-12-20T14:55:38",
+  "elapsed_sec": 5.6,
+  "script": "perception/extract_dino.py"
+}

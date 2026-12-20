@@ -1,0 +1,104 @@
+{
+  "model": "frozen DINOv3-small (vits16plus) features + StandardScaler + LogisticRegression(class_weight=balanced)",
+  "feature_file": "results/dino_vits16plus_feats.npy",
+  "created": "2026-12-20T14:56:48",
+  "script": "perception/train_baseline.py",
+  "seed": 42,
+  "n_train": 603,
+  "n_val": 129,
+  "C_grid_val": {
+    "0.001": {
+      "val_accuracy": 0.9147,
+      "val_macro_f1": 0.905
+    },
+    "0.003": {
+      "val_accuracy": 0.9147,
+      "val_macro_f1": 0.905
+    },
+    "0.01": {
+      "val_accuracy": 0.9225,
+      "val_macro_f1": 0.9158
+    },
+    "0.03": {
+      "val_accuracy": 0.9147,
+      "val_macro_f1": 0.9054
+    },
+    "0.1": {
+      "val_accuracy": 0.9147,
+      "val_macro_f1": 0.9054
+    },
+    "0.3": {
+      "val_accuracy": 0.907,
+      "val_macro_f1": 0.8898
+    },
+    "1.0": {
+      "val_accuracy": 0.8992,
+      "val_macro_f1": 0.8809
+    },
+    "3.0": {
+      "val_accuracy": 0.907,
+      "val_macro_f1": 0.8923
+    },
+    "10.0": {
+      "val_accuracy": 0.9147,
+      "val_macro_f1": 0.9029
+    }
+  },
+  "chosen_C": 0.01,
+  "val": {
+    "accuracy": 0.9225,
+    "balanced_accuracy": 0.9057,
+    "macro_f1": 0.9158,
+    "per_class": {
+      "happy": {
+        "precision": 0.96,
+        "recall": 0.96,
+        "f1": 0.96,
+        "support": 50
+      },
+      "neutral": {
+        "precision": 0.875,
+        "recall": 0.9423,
+        "f1": 0.9074,
+        "support": 52
+      },
+      "angry": {
+        "precision": 0.9565,
+        "recall": 0.8148,
+        "f1": 0.88,
+        "support": 27
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "happy",
+        "neutral",
+        "angry"
+      ],
+      "rows_true_cols_pred": [
+        [
+          48,
+          2,
+          0
+        ],
+        [
+          2,
+          49,
+          1
+        ],
+        [
+          0,
+          5,
+          22
+        ]
+      ]
+    }
+  },
+  "train_same_model_sanity": {
+    "accuracy": 0.9768,
+    "macro_f1": 0.9755
+  },
+  "test_set_used": false,
+  "note": "model selection on val only; test split (130 rows, 129 usable) locked until 2 Jan",
+  "elapsed_sec": 0.3
+}

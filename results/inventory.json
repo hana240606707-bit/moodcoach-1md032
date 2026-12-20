@@ -1,0 +1,63 @@
+{
+  "dataset": "DiffusionFER \u2014 DiffusionEmotion_S (cropped), 3-class subset",
+  "source_manifest": "C:\\Users\\Ruiji Huang\\Documents\\1MD032\\assignment1\\output\\task2\\manifest.csv",
+  "created": "2026-12-20T14:34:44",
+  "script": "perception/dataset_inventory.py",
+  "split_inherited_from": "Assignment 1 Task 2 manifest (train_test_split, seed 42, stratified)",
+  "seed": 42,
+  "n_in_manifest_7class": 1289,
+  "n_selected_3class": 866,
+  "classes": [
+    "happy",
+    "neutral",
+    "angry"
+  ],
+  "counts_per_class": {
+    "happy": 340,
+    "neutral": 348,
+    "angry": 178
+  },
+  "counts_per_split": {
+    "train": 606,
+    "val": 130,
+    "test": 130
+  },
+  "crosstab_class_x_split": {
+    "train": {
+      "happy": 238,
+      "neutral": 243,
+      "angry": 125
+    },
+    "val": {
+      "happy": 51,
+      "neutral": 52,
+      "angry": 27
+    },
+    "test": {
+      "happy": 51,
+      "neutral": 53,
+      "angry": 26
+    }
+  },
+  "imbalance_max_over_min": 1.955,
+  "missing_files": [],
+  "md5_duplicates_3class": {
+    "n_files": 866,
+    "n_unique_md5": 866,
+    "n_dup_groups": 0
+  },
+  "md5_duplicates_full_7class": {
+    "n_files": 1289,
+    "n_dup_groups": 0
+  },
+  "filename_prefix_shared_across_classes": [
+    "qqqqqqqq"
+  ],
+  "image_sizes": {
+    "224x224": 866
+  },
+  "image_modes": {
+    "RGB": 866
+  },
+  "identity_or_prompt_metadata_in_release": false
+}

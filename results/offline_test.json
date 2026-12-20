@@ -1,0 +1,134 @@
+{
+  "split": "test",
+  "n": 129,
+  "class_support": {
+    "happy": 51,
+    "neutral": 53,
+    "angry": 25
+  },
+  "created": "2026-12-20T15:51:49",
+  "script": "perception/evaluate.py",
+  "git_commit": null,
+  "usable_rows_rule": "manifest_3class.csv face_found == True (n=861)",
+  "main_resnet18_finetuned": {
+    "accuracy": 0.9457,
+    "balanced_accuracy": 0.9416,
+    "macro_f1": 0.9358,
+    "per_class": {
+      "happy": {
+        "precision": 0.9804,
+        "recall": 0.9804,
+        "f1": 0.9804,
+        "support": 51
+      },
+      "neutral": {
+        "precision": 0.9608,
+        "recall": 0.9245,
+        "f1": 0.9423,
+        "support": 53
+      },
+      "angry": {
+        "precision": 0.8519,
+        "recall": 0.92,
+        "f1": 0.8846,
+        "support": 25
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "happy",
+        "neutral",
+        "angry"
+      ],
+      "rows_true_cols_pred": [
+        [
+          50,
+          0,
+          1
+        ],
+        [
+          1,
+          49,
+          3
+        ],
+        [
+          0,
+          2,
+          23
+        ]
+      ]
+    },
+    "thresholds": {
+      "macro_f1 >= 0.80": true,
+      "all per-class recall >= 0.65": true,
+      "recall": {
+        "happy": 0.9804,
+        "neutral": 0.9245,
+        "angry": 0.92
+      }
+    }
+  },
+  "baseline_dinov3_frozen_logreg_C0.01": {
+    "accuracy": 0.9612,
+    "balanced_accuracy": 0.9469,
+    "macro_f1": 0.9534,
+    "per_class": {
+      "happy": {
+        "precision": 1.0,
+        "recall": 0.9608,
+        "f1": 0.98,
+        "support": 51
+      },
+      "neutral": {
+        "precision": 0.9298,
+        "recall": 1.0,
+        "f1": 0.9636,
+        "support": 53
+      },
+      "angry": {
+        "precision": 0.9565,
+        "recall": 0.88,
+        "f1": 0.9167,
+        "support": 25
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "happy",
+        "neutral",
+        "angry"
+      ],
+      "rows_true_cols_pred": [
+        [
+          49,
+          1,
+          1
+        ],
+        [
+          0,
+          53,
+          0
+        ],
+        [
+          0,
+          3,
+          22
+        ]
+      ]
+    },
+    "thresholds": {
+      "macro_f1 >= 0.80": true,
+      "all per-class recall >= 0.65": true,
+      "recall": {
+        "happy": 0.9608,
+        "neutral": 1.0,
+        "angry": 0.88
+      }
+    }
+  },
+  "thresholds_declared_in_protocol": {
+    "macro_f1": 0.8,
+    "per_class_recall": 0.65
+  },
+  "note": "one-shot evaluation of frozen artefacts; no training or selection on the evaluated split"
+}

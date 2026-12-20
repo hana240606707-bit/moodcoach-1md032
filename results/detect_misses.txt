@@ -1,0 +1,5 @@
+data/df_cropped/angry/nnwotpxb_6.png
+data/df_cropped/happy/aeehboqf_0.png
+data/df_cropped/happy/xsqrkgzo_1.png
+data/df_cropped/neutral/rcijcnhs_0.png
+data/df_cropped/happy/jxusxvoy_1.png

@@ -1,0 +1,7 @@
+"Metric (test, N=129)",Baseline: DINOv3 frozen + LogReg,Main: ResNet-18 fine-tuned
+Accuracy,0.961,0.946
+Balanced accuracy,0.947,0.942
+Macro-F1,0.953,0.936
+Recall — happy (n=51),0.961,0.980
+Recall — neutral (n=53),1.000,0.924
+Recall — angry (n=25),0.880,0.920

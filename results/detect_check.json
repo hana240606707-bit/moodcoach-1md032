@@ -1,0 +1,63 @@
+{
+  "check": "OpenFace FaceDetector (RetinaFace MobileNet-0.25) on the 866 cropped DiffusionFER images",
+  "created": "2026-12-20T14:52:16",
+  "script": "perception/detect_check.py",
+  "weights": "C:\\Users\\Ruiji Huang\\Documents\\1MD032\\assignment0\\weights\\Alignment_RetinaFace.pth",
+  "device": "cuda",
+  "threshold": 0.8,
+  "threshold_origin": "Assignment 1 Task 1 (min TP conf 0.907, max FP conf 0.717 -> 0.80)",
+  "n_images": 866,
+  "overall_detection_rate": 0.9942,
+  "per_class": {
+    "happy": {
+      "n": 340,
+      "detected": 337,
+      "rate": 0.9912
+    },
+    "neutral": {
+      "n": 348,
+      "detected": 347,
+      "rate": 0.9971
+    },
+    "angry": {
+      "n": 178,
+      "detected": 177,
+      "rate": 0.9944
+    }
+  },
+  "per_split": {
+    "test": {
+      "n": 130,
+      "detected": 129,
+      "rate": 0.9923
+    },
+    "train": {
+      "n": 606,
+      "detected": 603,
+      "rate": 0.995
+    },
+    "val": {
+      "n": 130,
+      "detected": 129,
+      "rate": 0.9923
+    }
+  },
+  "score_distribution": {
+    "min": 0.0,
+    "p05": 0.997525,
+    "median": 0.9993,
+    "max": 0.9999
+  },
+  "n_images_with_multiple_faces_ge_thr": 0,
+  "n_misses": 5,
+  "misses": [
+    "data/df_cropped/angry/nnwotpxb_6.png",
+    "data/df_cropped/happy/aeehboqf_0.png",
+    "data/df_cropped/happy/xsqrkgzo_1.png",
+    "data/df_cropped/neutral/rcijcnhs_0.png",
+    "data/df_cropped/happy/jxusxvoy_1.png"
+  ],
+  "decision_rule": "if overall detection rate >= 95 % -> use the released crops directly as model input",
+  "decision": "USE_RELEASED_CROPS",
+  "elapsed_sec": 8.8
+}
