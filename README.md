@@ -37,3 +37,15 @@ Data root for the paths in `splits.csv`: `C:\Users\Ruiji Huang\Documents\1MD032\
 | `docs/evaluation_protocol.md` | E1 protocol v0.1: Metric 1 complete, §2–5 placeholders for M2/M3/M4 |
 
 **Test split (129 rows) is still untouched.**
+
+## Added 20 Dec: A2 (live pipeline, smoothing, latency, stress test)
+
+| File | What |
+|---|---|
+| `shared/contract.py` | EmotionEvent JSON contract (8 fields) |
+| `perception/smoothing.py` + `tests/test_smoothing.py` | temporal smoothing (window 1 s, dwell 2 s, min_conf 0.6, refractory 3 s) — 5/5 tests pass |
+| `perception/live.py` | webcam → FaceDetector (Lab 1 patch, 0.80) → frozen classifier → Smoother → events/latency JSONL. `--source webcam\|split:test\|dir:<folder>` |
+| `tools/latency_summary.py` | `results/latency_perception_stage.csv` (perception-stage latency; full Metric 2 pending B-group) |
+| `perception/stress_test.py` | P7: degradation proxy (default) or `--clips-dir` 18-clip harness → `results/degradation_stress.json` / `instress_recall.json` |
+| `docs/stress_test_protocol.md` | Metric 5 protocol + proxy results |
+| `results/A2_RESULTS_v1.1.md` | summary of A2 runs and numbers (tag `v1.1-a2`) |

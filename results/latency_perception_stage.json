@@ -1,0 +1,20 @@
+{
+  "created": "2026-12-20T16:18:30",
+  "script": "tools/latency_summary.py",
+  "files": [
+    "latency_live_webcam_12s.jsonl",
+    "latency_stream_test129.jsonl"
+  ],
+  "sessions": [
+    "live_webcam_12s",
+    "stream_test129"
+  ],
+  "n_frames": 407,
+  "n_face_frames": 129,
+  "n_emitted": 65,
+  "n_frames_by_source": {
+    "live": 278,
+    "replay": 129
+  },
+  "note": "perception stage only; full Metric 2 (frame -> Furhat speech onset) pending the B-group pipeline"
+}

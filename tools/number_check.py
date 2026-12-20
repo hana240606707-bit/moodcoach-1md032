@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 DOCS = ROOT / "docs"
 
-DOCS_TO_CHECK = ["section4_draft.md", "section7_draft.md"]
+DOCS_TO_CHECK = ["section4_draft.md", "section7_draft.md", "stress_test_protocol.md"]
 # constants that are NOT results (protocol thresholds, hyper-parameters, years, dataset facts)
 WHITELIST = {
     "0", "1", "1.0", "2", "3", "4", "5", "6", "7", "8", "10", "12", "14", "15", "16", "18", "20",
@@ -25,6 +25,8 @@ WHITELIST = {
     "0.85–1.0", "1.96", "0.80–", "1–5", "0.8",
     # facts from Assignment 1 Task 1 (threshold derivation) and structural values
     "0.717", "861", "45", "480", "600", "21", "03", "7.1", "7.2", "7.3", "7.4", "7.5",
+    # degradation / protocol constants
+    "64", "2.5", "1.5", "1.1",
 }
 
 
@@ -67,6 +69,16 @@ def main() -> None:
     for p in RES.glob("*.json"):
         try:
             collect(json.loads(p.read_text(encoding="utf-8")), values)
+        except Exception:
+            pass
+    for p in RES.glob("*.csv"):                     # numeric cells of result tables (e.g. latency csv)
+        try:
+            for row in csv.reader(open(p, encoding="utf-8")):
+                for cell in row:
+                    try:
+                        values.add(float(cell))
+                    except ValueError:
+                        pass
         except Exception:
             pass
     allowed = to_strings(values) | WHITELIST

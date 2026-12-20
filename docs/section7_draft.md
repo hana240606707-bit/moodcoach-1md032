@@ -1,6 +1,6 @@
 # Section 7 (draft) — Evaluation — §7.1 protocol + §7.2 Metric 1 (M1)
 
-Draft v1.0 — 5 Jan 2027 (M1 → M3 for the report). Numbers = test, frozen tag `v1.0-results`.
+Draft v1.1 — §7.1–7.2 (A1) + §7.3 and §7.5 (A2); §7.4 placeholder for B1. Numbers from tag `v1.0-results` and the A2 results files.
 Word budget for all of §7: 600 (+ Table 2). This file covers **§7.1–7.2 only**; §7.3 = M2 (latency), §7.4–7.5 = M4 (dialogue correctness, stress test + pilot) — placeholders at the bottom.
 
 ---
@@ -17,10 +17,14 @@ Table 1 reports both models on the held-out test split. The frozen DINOv3 probe 
 
 ---
 
-## §7.3 — Metric 2 — Latency  【M2 — insert; definition in E1 v1.0 §2】
+### 7.3 Metric 2 — Latency (perception stage measured; full run pending)
 
-## §7.4 — Metric 3 — Dialogue correctness  【M4 — insert; definition in E1 v1.0 §3】
+Latency is defined from the capture timestamp of the webcam frame that triggers a response (`t_frame`) to the onset of Furhat speech (`t_speech_start`); the full end-to-end measurement (N = 20 runs; targets mean ≤ 3 s, worst ≤ 8 s) is taken once the interaction pipeline is connected. The perception half of that budget is measured here on 407 frames (129 face-bearing test frames + 278 live webcam frames): face detection takes 20.5 ms on average (median 20.6 ms, p95 29.7 ms), classification 4.4 ms (median 3.8 ms), capture→prediction 15.6 ms (median 13.0 ms, p95 18.2 ms), and a smoothed emotion event is emitted 29.2 ms after capture on average (median 21.6 ms, p95 29.7 ms; worst 257.6 ms on the first frame, GPU warm-up).
 
-## §7.5 — Metric 5 — In-domain stress test + pilot  【M4 — insert; definition in E1 v1.0 §4–5】
+### 7.4 Metric 3 — Dialogue correctness  【B1 — insert; definition in E1 v1.0 §3】
 
-*Cross-reference: Table 2 (other success metrics) is assembled by M3 from `results/latency_summary.csv`, `results/dialogue_test.json`, `results/instress_recall.json`, `results/pilot_likert.csv` — see `docs/tables_layout.md`.*
+### 7.5 Metric 5 — In-domain stress test (protocol pending; degradation proxy reported)
+
+Metric 5 was pre-registered as 18 webcam clips (3 recorders × 3 posed expressions × 2 lighting/distance conditions), two independent coders and Cohen's κ; recording is pending. As an interim, subject-free proxy we re-scored the frozen main model on the 129 test images under webcam-like degradations. The clean condition reproduces Table 1 (accuracy 0.946, macro-F1 0.936). Single degradations are mild — low light 0.938/0.930, blur 0.915/0.913, JPEG quality 20 0.938/0.931, 64-px downscale 0.922/0.919, 20° rotation 0.954/0.944 — but the combined condition (low light + blur + downscale) collapses to 0.628/0.605, with happy recall 0.31 and neutral recall 1.00: under degraded input the model falls back on neutral. The synthetic, evenly lit training domain therefore does not transfer to degraded inputs — the limitation the stress test is designed to quantify.
+
+*Cross-reference: Table 2 rows for 7.3/7.5 follow `docs/tables_layout.md`; full numbers in `results/latency_perception_stage.csv` and `results/degradation_stress.json`.*
