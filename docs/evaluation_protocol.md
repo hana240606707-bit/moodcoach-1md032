@@ -78,13 +78,18 @@ The two models are close on val (≤ 1–3 images) → both reported; difference
 - **Target:** pass rate ≥ 85 % (≥ 16 / 18).
 - Output: `results/dialogue_test.json`.
 
-## 4. Metric 5 — In-domain webcam stress test (owner M4)
+## 4. Metric 5 — In-domain stress test — **AMENDED v1.1 (21 Dec 2026)**
 
-- **18 clips** = 3 recorders × 3 posed expressions (happy / neutral / angry) × 2 conditions (normal desk light at ~60 cm; dim side light or ~1.5 m distance), 5 s each.
-- Each clip labelled by **two independent coders**; disagreements adjudicated by a third member; **agreement reported** as raw % and Cohen's κ.
-- **Reported:** per-class recall and confusion matrix of the frozen main model on the clips, compared with the DiffusionFER test numbers.
-- **Limitation stated:** posed (instructed) expressions, small n, controlled conditions — evidence about the domain gap, not an estimate of real-world accuracy.
-- Output: `results/instress_recall.json`; consent text in `docs/consent.md`.
+*Original pre-registered definition (kept for the record):* 18 webcam clips = 3 recorders × 3 posed expressions × 2 conditions (normal desk light at ~60 cm; dim side light or ~1.5 m), 5 s each; two independent coders + arbiter, Cohen's κ; per-class recall + confusion of the frozen main model; limitations: posed, small n.
+
+**Amendment (v1.1, 21 Dec 2026):** the 18 human-subject clips are not recorded (no human subjects available). Metric 5 is operationalised as:
+
+- **(a) cross-dataset real-face zero-shot validation** — frozen models on the 3-class (happy / neutral / angry) subset of the **FER-2013 official test split** (n = 3,965: happy 1,774, neutral 1,233, angry 958; 48-px web-collected grayscale faces, HF mirror `Jeneral/fer-2013`), reporting accuracy, balanced accuracy, macro-F1, per-class recall and confusion matrix for both the main model and the baseline;
+- **(b) degradation severity grid** — 6 corruptions (brightness, blur, JPEG, downscale, rotation, noise) × 5 severities on a balanced 900-image sample (300/class, seed 42), reporting accuracy / macro-F1 / per-class recall vs severity;
+- **(c) supplementary:** in-domain degradation proxy on the 129 DiffusionFER test images (`results/degradation_stress.json`).
+
+Outputs: `results/realfaces_zeroshot.json`, `results/realfaces_severity.json`, `results/degradation_stress.json`.
+Limitations stated: FER-2013 has known label noise; static 48-px images, not laptop-webcam video; no inter-coder κ (labels come with the dataset).
 
 ## 5. Pilot (owner M4)
 
@@ -106,3 +111,4 @@ The two models are close on val (≤ 1–3 images) → both reported; difference
 |---|---|---|
 | 2026-12-15 | M1 | v0.1 created: §0 data/splits; §1 Metric 1 complete (definitions, models, thresholds, one-shot rule); §2–§5 placeholders sent to M2/M3/M4 |
 | 2026-12-21 | M2, M3, M4 (sections) · M1 (merge) | §2–§5 filled from the agreed definitions; **v1.0 FROZEN** |
+| 2026-12-21 | A2 | **§4 Metric 5 amended (v1.1)**: 18-clip human recording → FER-2013 real-face zero-shot + severity grid (no human subjects); results in `results/realfaces_*.json` |

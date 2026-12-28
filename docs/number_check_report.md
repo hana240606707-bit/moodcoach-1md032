@@ -1,11 +1,12 @@
-# Number check — 2026-12-20T16:18:31
+# Number check — 2026-12-28T16:41:07
 
-Source of truth: `results/*.json` + `results/table1_test.csv` (tag `v1.0-results`). Checked documents: docs/section4_draft.md, docs/section7_draft.md, docs/stress_test_protocol.md.
+Source of truth: `results/*.json` + `results/table1_test.csv` (tag `v1.0-results`). Checked documents: docs/section4_draft.md, docs/section7_draft.md, docs/stress_test_protocol.md, docs/realfaces_validation.md.
 
 ## 1. Tokens in drafts not traceable to results/: 0
 - `section4_draft.md`: 89 numeric tokens, **0 not found in results/ or whitelist**: none ✔
-- `section7_draft.md`: 129 numeric tokens, **0 not found in results/ or whitelist**: none ✔
+- `section7_draft.md`: 132 numeric tokens, **0 not found in results/ or whitelist**: none ✔
 - `stress_test_protocol.md`: 77 numeric tokens, **0 not found in results/ or whitelist**: none ✔
+- `realfaces_validation.md`: 147 numeric tokens, **0 not found in results/ or whitelist**: none ✔
 
 ## 2. Cross-check Table 1 (test csv) vs offline_test.json
 

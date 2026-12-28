@@ -49,3 +49,9 @@ Data root for the paths in `splits.csv`: `C:\Users\Ruiji Huang\Documents\1MD032\
 | `perception/stress_test.py` | P7: degradation proxy (default) or `--clips-dir` 18-clip harness → `results/degradation_stress.json` / `instress_recall.json` |
 | `docs/stress_test_protocol.md` | Metric 5 protocol + proxy results |
 | `results/A2_RESULTS_v1.1.md` | summary of A2 runs and numbers (tag `v1.1-a2`) |
+
+## Added 21 Dec: Metric 5 amended (real-face validation)
+- `perception/realfaces_eval.py` → `results/realfaces_zeroshot.json`, `realfaces_severity.json`, figures
+- `docs/realfaces_validation.md` — FER-2013 zero-shot (main 0.501 vs baseline 0.699 macro-F1) + severity grid
+- `docs/evaluation_protocol.md` §4 amended (v1.1) with changelog entry
+- `results/A2_RESULTS_v1.2.md` summary (tag `v1.2-realfaces`)

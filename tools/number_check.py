@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 DOCS = ROOT / "docs"
 
-DOCS_TO_CHECK = ["section4_draft.md", "section7_draft.md", "stress_test_protocol.md"]
+DOCS_TO_CHECK = ["section4_draft.md", "section7_draft.md", "stress_test_protocol.md", "realfaces_validation.md"]
 # constants that are NOT results (protocol thresholds, hyper-parameters, years, dataset facts)
 WHITELIST = {
     "0", "1", "1.0", "2", "3", "4", "5", "6", "7", "8", "10", "12", "14", "15", "16", "18", "20",
@@ -27,6 +27,9 @@ WHITELIST = {
     "0.717", "861", "45", "480", "600", "21", "03", "7.1", "7.2", "7.3", "7.4", "7.5",
     # degradation / protocol constants
     "64", "2.5", "1.5", "1.1",
+    # FER-2013 / amendment constants
+    "2013", "48", "300", "900", "1.2",
+    "7178",   # FER-2013 official test split size (7,178) — dataset card fact, not a result
 }
 
 

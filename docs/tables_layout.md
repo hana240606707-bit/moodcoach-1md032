@@ -22,7 +22,7 @@ Caption to use: "Table 1. Metric 1 — held-out test split (N = 129: happy 51, n
 |---|---|---|---|
 | Metric 2 — Latency (full N = 20) | frame capture → Furhat speech onset | **pending the B-group pipeline** (definition frozen in E1 v1.0 §2). Perception stage measured on 407 frames: capture→event emit mean 29.2 ms · median 21.6 · p95 29.7 · worst 257.6; detection 20.5 ms; classification 4.4 ms | A2 |
 | Metric 3 — Dialogue correctness (18 cases) | pass rate = correct action class / 18 | **pending** (B1) · target ≥ 85 % | B1 |
-| Metric 5 — In-domain stress test (18 clips, 2 coders) | per-class recall + Cohen's κ | **clips pending**; subject-free degradation proxy: clean 0.946/0.936 → mixed 0.628/0.605 (happy recall 0.31, neutral 1.00) | A2 |
+| Metric 5 — Stress test (amended) | FER-2013 3-class zero-shot (n=3,965) + severity grid | main acc 0.503 / macro-F1 0.501; baseline 0.741 / 0.699; severity: brightness ↓ to 0.18 at sev-5, noise collapse to angry | A2 |
 | Pilot | — | dropped (not a course requirement) | — |
 
 In-text fallbacks: Metric 2 and Metric 3 can be a sentence instead of a table row; Table 1 must stay a table (A1 numbers; caption in the Table 1 section above).
