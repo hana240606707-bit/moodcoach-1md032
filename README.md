@@ -75,3 +75,9 @@ Key artefacts: `results/offline_test.json` + `table1_test_with_ci.csv` (CI) · `
 
 Note: `make_all.py --full` overwrites the checkpoint and the frozen results (same seeds, but GPU training is not
 bit-deterministic) — the frozen reference remains the git tag `v1.0-results` (and `v1.2-realfaces`).
+
+## Sprints 2–3 scripts (S2/S3) — run individually
+`perception/cv_eval.py` (5-fold CV + seeds) · `perception/calibration.py` · `perception/imbalance_ablation.py` ·
+`perception/error_analysis.py` (Grad-CAM) · `tools/gt_audit.py` + `tools/gt_audit_kappa.py` (GT audit) ·
+`perception/tta_ensemble.py` · `perception/finetune_dinov3.py` + `finetune_dinov3_ood.py` ·
+`perception/align.py` + `perception/align_eval.py` → summary in `docs/S2_S3_results.md`
