@@ -1,0 +1,28 @@
+{
+  "created": "2026-12-28T20:08:01",
+  "script": "perception/finetune_dinov3_ood.py",
+  "model": "facebook/dinov3-vits16plus-pretrain-lvd1689m fine-tuned (backbone lr 1e-5, head lr 1e-3, 3 epochs, seed 42; train 603)",
+  "val": {
+    "accuracy": 0.907,
+    "macro_f1": 0.8985,
+    "recall": {
+      "happy": 0.98,
+      "neutral": 0.9038,
+      "angry": 0.7778
+    }
+  },
+  "fer2013_zeroshot": {
+    "accuracy": 0.7206,
+    "macro_f1": 0.6754,
+    "recall": {
+      "happy": 0.934,
+      "neutral": 0.6204,
+      "angry": 0.4541
+    }
+  },
+  "reference": {
+    "resnet18_finetuned_fer_zeroshot_macro_f1": 0.5013,
+    "dinov3_frozen_fer_zeroshot_macro_f1": 0.6991
+  },
+  "elapsed_sec": 55.9
+}

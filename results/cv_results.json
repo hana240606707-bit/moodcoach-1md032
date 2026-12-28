@@ -1,0 +1,275 @@
+{
+  "created": "2026-12-28T18:06:57",
+  "script": "perception/cv_eval.py",
+  "cv": {
+    "scheme": "StratifiedKFold(5, shuffle, seed 42) on usable train+val (n=732); test not used",
+    "folds": [
+      {
+        "fold": 0,
+        "n_train": 585,
+        "n_val": 147,
+        "main": {
+          "accuracy": 0.9796,
+          "balanced_accuracy": 0.9726,
+          "macro_f1": 0.9775,
+          "recall": {
+            "happy": 0.9825,
+            "neutral": 1.0,
+            "angry": 0.9355
+          }
+        },
+        "baseline": {
+          "accuracy": 0.9524,
+          "balanced_accuracy": 0.95,
+          "macro_f1": 0.9478,
+          "recall": {
+            "happy": 0.9825,
+            "neutral": 0.9322,
+            "angry": 0.9355
+          }
+        }
+      },
+      {
+        "fold": 1,
+        "n_train": 585,
+        "n_val": 147,
+        "main": {
+          "accuracy": 0.9388,
+          "balanced_accuracy": 0.9332,
+          "macro_f1": 0.9317,
+          "recall": {
+            "happy": 0.9474,
+            "neutral": 0.9492,
+            "angry": 0.9032
+          }
+        },
+        "baseline": {
+          "accuracy": 0.9252,
+          "balanced_accuracy": 0.9119,
+          "macro_f1": 0.9164,
+          "recall": {
+            "happy": 0.9649,
+            "neutral": 0.9322,
+            "angry": 0.8387
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "n_train": 586,
+        "n_val": 146,
+        "main": {
+          "accuracy": 0.9521,
+          "balanced_accuracy": 0.9437,
+          "macro_f1": 0.946,
+          "recall": {
+            "happy": 0.9483,
+            "neutral": 0.9828,
+            "angry": 0.9
+          }
+        },
+        "baseline": {
+          "accuracy": 0.9315,
+          "balanced_accuracy": 0.9211,
+          "macro_f1": 0.9235,
+          "recall": {
+            "happy": 0.9483,
+            "neutral": 0.9483,
+            "angry": 0.8667
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "n_train": 586,
+        "n_val": 146,
+        "main": {
+          "accuracy": 0.9589,
+          "balanced_accuracy": 0.955,
+          "macro_f1": 0.9526,
+          "recall": {
+            "happy": 0.9825,
+            "neutral": 0.9492,
+            "angry": 0.9333
+          }
+        },
+        "baseline": {
+          "accuracy": 0.9384,
+          "balanced_accuracy": 0.9271,
+          "macro_f1": 0.9271,
+          "recall": {
+            "happy": 0.9825,
+            "neutral": 0.9322,
+            "angry": 0.8667
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "n_train": 586,
+        "n_val": 146,
+        "main": {
+          "accuracy": 0.9521,
+          "balanced_accuracy": 0.9489,
+          "macro_f1": 0.9519,
+          "recall": {
+            "happy": 0.9474,
+            "neutral": 0.9661,
+            "angry": 0.9333
+          }
+        },
+        "baseline": {
+          "accuracy": 0.9384,
+          "balanced_accuracy": 0.9376,
+          "macro_f1": 0.9356,
+          "recall": {
+            "happy": 0.9474,
+            "neutral": 0.9322,
+            "angry": 0.9333
+          }
+        }
+      }
+    ],
+    "summary": {
+      "main": {
+        "accuracy": {
+          "mean": 0.9563,
+          "sd": 0.0149,
+          "per_fold": [
+            0.9796,
+            0.9388,
+            0.9521,
+            0.9589,
+            0.9521
+          ]
+        },
+        "balanced_accuracy": {
+          "mean": 0.9507,
+          "sd": 0.0146,
+          "per_fold": [
+            0.9726,
+            0.9332,
+            0.9437,
+            0.955,
+            0.9489
+          ]
+        },
+        "macro_f1": {
+          "mean": 0.9519,
+          "sd": 0.0166,
+          "per_fold": [
+            0.9775,
+            0.9317,
+            0.946,
+            0.9526,
+            0.9519
+          ]
+        },
+        "recall_happy": {
+          "mean": 0.9616,
+          "sd": 0.0191
+        },
+        "recall_neutral": {
+          "mean": 0.9695,
+          "sd": 0.022
+        },
+        "recall_angry": {
+          "mean": 0.9211,
+          "sd": 0.0178
+        }
+      },
+      "baseline": {
+        "accuracy": {
+          "mean": 0.9372,
+          "sd": 0.0101,
+          "per_fold": [
+            0.9524,
+            0.9252,
+            0.9315,
+            0.9384,
+            0.9384
+          ]
+        },
+        "balanced_accuracy": {
+          "mean": 0.9295,
+          "sd": 0.0148,
+          "per_fold": [
+            0.95,
+            0.9119,
+            0.9211,
+            0.9271,
+            0.9376
+          ]
+        },
+        "macro_f1": {
+          "mean": 0.9301,
+          "sd": 0.0121,
+          "per_fold": [
+            0.9478,
+            0.9164,
+            0.9235,
+            0.9271,
+            0.9356
+          ]
+        },
+        "recall_happy": {
+          "mean": 0.9651,
+          "sd": 0.0173
+        },
+        "recall_neutral": {
+          "mean": 0.9354,
+          "sd": 0.0072
+        },
+        "recall_angry": {
+          "mean": 0.8882,
+          "sd": 0.0437
+        }
+      }
+    }
+  },
+  "seed_repeat_fixed_split": {
+    "note": "main model, fixed train(603)->val(129), seeds 0/1/2 + seed 42 (offline_val_main.json)",
+    "runs": [
+      {
+        "seed": 0,
+        "accuracy": 0.938,
+        "balanced_accuracy": 0.9363,
+        "macro_f1": 0.934,
+        "recall": {
+          "happy": 0.96,
+          "neutral": 0.9231,
+          "angry": 0.9259
+        }
+      },
+      {
+        "seed": 1,
+        "accuracy": 0.907,
+        "balanced_accuracy": 0.8929,
+        "macro_f1": 0.8976,
+        "recall": {
+          "happy": 0.96,
+          "neutral": 0.9038,
+          "angry": 0.8148
+        }
+      },
+      {
+        "seed": 2,
+        "accuracy": 0.938,
+        "balanced_accuracy": 0.9245,
+        "macro_f1": 0.9325,
+        "recall": {
+          "happy": 0.96,
+          "neutral": 0.9615,
+          "angry": 0.8519
+        }
+      },
+      {
+        "seed": 42,
+        "macro_f1": 0.9297
+      }
+    ],
+    "macro_f1_mean": 0.9234,
+    "macro_f1_sd": 0.0173
+  },
+  "elapsed_sec": 201.9
+}

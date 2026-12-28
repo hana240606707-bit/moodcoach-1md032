@@ -1,0 +1,133 @@
+{
+  "created": "2026-12-28T18:18:10",
+  "script": "perception/calibration.py",
+  "model": "checkpoints/final_3class.pt",
+  "n_val": 129,
+  "n_test": 129,
+  "temperature": 1.9138,
+  "nll_val_raw": 0.2965,
+  "nll_val_cal": 0.2196,
+  "test": {
+    "ece_raw": 0.0356,
+    "ece_calibrated": 0.045,
+    "brier_raw": 0.0824,
+    "brier_calibrated": 0.0752,
+    "accuracy_unchanged": 0.9457
+  },
+  "baseline_reference": {
+    "ece_uncalibrated_test": 0.0684
+  },
+  "threshold_map": {
+    "raw_threshold_used_in_live": 0.6,
+    "coverage_on_val_at_raw_threshold": 0.9767,
+    "calibrated_tau_equivalent": 0.5226,
+    "coverage_on_test_raw": 1.0,
+    "accuracy_on_test_raw_above_threshold": 0.9457,
+    "coverage_on_test_at_tau": 0.9922,
+    "accuracy_on_test_at_tau": 0.9531
+  },
+  "reliability_curve": {
+    "raw": [
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.667,
+        "n": 3,
+        "acc": 0.3333,
+        "conf": 0.6366
+      },
+      {
+        "bin_lo": 0.667,
+        "bin_hi": 0.733,
+        "n": 2,
+        "acc": 0.5,
+        "conf": 0.6713
+      },
+      {
+        "bin_lo": 0.733,
+        "bin_hi": 0.8,
+        "n": 2,
+        "acc": 1.0,
+        "conf": 0.7679
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.867,
+        "n": 2,
+        "acc": 0.5,
+        "conf": 0.8474
+      },
+      {
+        "bin_lo": 0.867,
+        "bin_hi": 0.933,
+        "n": 3,
+        "acc": 0.6667,
+        "conf": 0.8745
+      },
+      {
+        "bin_lo": 0.933,
+        "bin_hi": 1.0,
+        "n": 117,
+        "acc": 0.9829,
+        "conf": 0.9962
+      }
+    ],
+    "calibrated": [
+      {
+        "bin_lo": 0.467,
+        "bin_hi": 0.533,
+        "n": 2,
+        "acc": 0.5,
+        "conf": 0.5245
+      },
+      {
+        "bin_lo": 0.533,
+        "bin_hi": 0.6,
+        "n": 4,
+        "acc": 0.5,
+        "conf": 0.5757
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.667,
+        "n": 1,
+        "acc": 1.0,
+        "conf": 0.6185
+      },
+      {
+        "bin_lo": 0.667,
+        "bin_hi": 0.733,
+        "n": 5,
+        "acc": 0.6,
+        "conf": 0.6962
+      },
+      {
+        "bin_lo": 0.733,
+        "bin_hi": 0.8,
+        "n": 1,
+        "acc": 1.0,
+        "conf": 0.7969
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.867,
+        "n": 6,
+        "acc": 0.6667,
+        "conf": 0.8364
+      },
+      {
+        "bin_lo": 0.867,
+        "bin_hi": 0.933,
+        "n": 17,
+        "acc": 1.0,
+        "conf": 0.9122
+      },
+      {
+        "bin_lo": 0.933,
+        "bin_hi": 1.0,
+        "n": 93,
+        "acc": 1.0,
+        "conf": 0.9798
+      }
+    ]
+  }
+}

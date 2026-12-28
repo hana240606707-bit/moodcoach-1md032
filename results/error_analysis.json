@@ -1,0 +1,99 @@
+{
+  "created": "2026-12-28T18:56:58",
+  "script": "perception/error_analysis.py",
+  "n_test": 129,
+  "main_errors": 7,
+  "baseline_errors": 5,
+  "main_error_pairs": [
+    {
+      "true": "neutral",
+      "predicted": "angry",
+      "n": 3
+    },
+    {
+      "true": "angry",
+      "predicted": "neutral",
+      "n": 2
+    },
+    {
+      "true": "happy",
+      "predicted": "angry",
+      "n": 1
+    },
+    {
+      "true": "neutral",
+      "predicted": "happy",
+      "n": 1
+    }
+  ],
+  "baseline_error_pairs": [
+    {
+      "true": "angry",
+      "predicted": "neutral",
+      "n": 3
+    },
+    {
+      "true": "happy",
+      "predicted": "angry",
+      "n": 1
+    },
+    {
+      "true": "happy",
+      "predicted": "neutral",
+      "n": 1
+    }
+  ],
+  "mean_conf_main_correct": 0.9839,
+  "mean_conf_main_errors": 0.803,
+  "main_error_list": [
+    {
+      "path": "data/df_cropped/angry/lcgcjnlr_6.png",
+      "label": "angry",
+      "main_pred": "neutral",
+      "main_conf": 0.9657,
+      "base_pred": "neutral"
+    },
+    {
+      "path": "data/df_cropped/angry/suuddgdv_6.png",
+      "label": "angry",
+      "main_pred": "neutral",
+      "main_conf": 0.9629,
+      "base_pred": "neutral"
+    },
+    {
+      "path": "data/df_cropped/happy/dkfnslkl_1.png",
+      "label": "happy",
+      "main_pred": "angry",
+      "main_conf": 0.8843,
+      "base_pred": "angry"
+    },
+    {
+      "path": "data/df_cropped/neutral/cbyonfwe_0.png",
+      "label": "neutral",
+      "main_pred": "angry",
+      "main_conf": 0.6743,
+      "base_pred": "neutral"
+    },
+    {
+      "path": "data/df_cropped/neutral/mioyjotj_0.png",
+      "label": "neutral",
+      "main_pred": "angry",
+      "main_conf": 0.6378,
+      "base_pred": "neutral"
+    },
+    {
+      "path": "data/df_cropped/neutral/nyibhtiv_0.png",
+      "label": "neutral",
+      "main_pred": "happy",
+      "main_conf": 0.8348,
+      "base_pred": "neutral"
+    },
+    {
+      "path": "data/df_cropped/neutral/oijokhas_0.png",
+      "label": "neutral",
+      "main_pred": "angry",
+      "main_conf": 0.6614,
+      "base_pred": "neutral"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "created": "2026-12-28T19:49:16",
+  "script": "perception/finetune_dinov3.py",
+  "model": "facebook/dinov3-vits16plus-pretrain-lvd1689m",
+  "scheme": "5-fold stratified CV on the 732 usable train+val rows (seed 42 folds); test NOT used",
+  "config": {
+    "backbone_lr": 1e-05,
+    "head_lr": 0.001,
+    "epochs": 3,
+    "batch": 16,
+    "aug": "random h-flip",
+    "loss": "class-weighted CE",
+    "optimizer": "AdamW + cosine"
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "n_train": 585,
+      "n_val": 147,
+      "best": {
+        "accuracy": 0.9524,
+        "balanced_accuracy": 0.9449,
+        "macro_f1": 0.9472,
+        "recall": {
+          "happy": 0.9825,
+          "neutral": 0.9492,
+          "angry": 0.9032
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "n_train": 585,
+      "n_val": 147,
+      "best": {
+        "accuracy": 0.9524,
+        "balanced_accuracy": 0.9347,
+        "macro_f1": 0.9436,
+        "recall": {
+          "happy": 0.9825,
+          "neutral": 0.9831,
+          "angry": 0.8387
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "n_train": 586,
+      "n_val": 146,
+      "best": {
+        "accuracy": 0.9315,
+        "balanced_accuracy": 0.9211,
+        "macro_f1": 0.9194,
+        "recall": {
+          "happy": 0.9483,
+          "neutral": 0.9483,
+          "angry": 0.8667
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "n_train": 586,
+      "n_val": 146,
+      "best": {
+        "accuracy": 0.9521,
+        "balanced_accuracy": 0.9491,
+        "macro_f1": 0.9446,
+        "recall": {
+          "happy": 0.9649,
+          "neutral": 0.9492,
+          "angry": 0.9333
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "n_train": 586,
+      "n_val": 146,
+      "best": {
+        "accuracy": 0.9315,
+        "balanced_accuracy": 0.9158,
+        "macro_f1": 0.9229,
+        "recall": {
+          "happy": 0.9649,
+          "neutral": 0.9492,
+          "angry": 0.8333
+        }
+      }
+    }
+  ],
+  "summary": {
+    "accuracy": {
+      "mean": 0.944,
+      "sd": 0.0114,
+      "per_fold": [
+        0.9524,
+        0.9524,
+        0.9315,
+        0.9521,
+        0.9315
+      ]
+    },
+    "macro_f1": {
+      "mean": 0.9355,
+      "sd": 0.0133,
+      "per_fold": [
+        0.9472,
+        0.9436,
+        0.9194,
+        0.9446,
+        0.9229
+      ]
+    },
+    "recall_happy": {
+      "mean": 0.9686,
+      "sd": 0.0144
+    },
+    "recall_neutral": {
+      "mean": 0.9558,
+      "sd": 0.0153
+    },
+    "recall_angry": {
+      "mean": 0.875,
+      "sd": 0.0428
+    }
+  },
+  "elapsed_sec": 143.7
+}

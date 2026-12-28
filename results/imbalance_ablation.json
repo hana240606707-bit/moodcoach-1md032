@@ -1,0 +1,43 @@
+{
+  "created": "2026-12-28T18:19:31",
+  "script": "perception/imbalance_ablation.py",
+  "split": "train 603 -> val 129 (fixed, seed 42); test not used",
+  "train_class_counts": {
+    "happy": 236,
+    "neutral": 242,
+    "angry": 125
+  },
+  "variants": {
+    "class_weights": {
+      "accuracy": 0.938,
+      "balanced_accuracy": 0.9363,
+      "macro_f1": 0.939,
+      "recall": {
+        "happy": 0.96,
+        "neutral": 0.9231,
+        "angry": 0.9259
+      }
+    },
+    "balanced_sampler": {
+      "accuracy": 0.9225,
+      "balanced_accuracy": 0.9057,
+      "macro_f1": 0.9158,
+      "recall": {
+        "happy": 0.96,
+        "neutral": 0.9423,
+        "angry": 0.8148
+      }
+    },
+    "focal_loss_gamma2": {
+      "accuracy": 0.9225,
+      "balanced_accuracy": 0.9176,
+      "macro_f1": 0.9176,
+      "recall": {
+        "happy": 0.96,
+        "neutral": 0.9038,
+        "angry": 0.8889
+      }
+    }
+  },
+  "best_on_val_macro_f1": "class_weights"
+}

@@ -1,0 +1,63 @@
+{
+  "created": "2026-12-28T18:58:00",
+  "script": "perception/tta_ensemble.py",
+  "split": "DiffusionFER test (n=129); frozen models; no refit",
+  "main": {
+    "raw": {
+      "accuracy": 0.9457,
+      "macro_f1": 0.9358,
+      "recall": {
+        "happy": 0.9804,
+        "neutral": 0.9245,
+        "angry": 0.92
+      }
+    },
+    "hflip": {
+      "accuracy": 0.9457,
+      "macro_f1": 0.9386,
+      "recall": {
+        "happy": 0.9608,
+        "neutral": 0.9434,
+        "angry": 0.92
+      }
+    },
+    "tta": {
+      "accuracy": 0.9535,
+      "macro_f1": 0.9449,
+      "recall": {
+        "happy": 0.9804,
+        "neutral": 0.9434,
+        "angry": 0.92
+      }
+    }
+  },
+  "baseline": {
+    "raw": {
+      "accuracy": 0.9612,
+      "macro_f1": 0.9534,
+      "recall": {
+        "happy": 0.9608,
+        "neutral": 1.0,
+        "angry": 0.88
+      }
+    },
+    "hflip": {
+      "accuracy": 0.969,
+      "macro_f1": 0.9597,
+      "recall": {
+        "happy": 0.9804,
+        "neutral": 1.0,
+        "angry": 0.88
+      }
+    },
+    "tta": {
+      "accuracy": 0.969,
+      "macro_f1": 0.9597,
+      "recall": {
+        "happy": 0.9804,
+        "neutral": 1.0,
+        "angry": 0.88
+      }
+    }
+  }
+}
