@@ -1,22 +1,19 @@
 {
-  "created": "2026-12-28T17:45:33",
+  "created": "2026-12-28T17:57:48",
   "script": "tools/latency_summary.py",
   "files": [
     "latency_live_webcam_12s.jsonl",
-    "latency_probe_cam.jsonl",
-    "latency_stream_test129.jsonl",
-    "latency_t_split60.jsonl"
+    "latency_stream_test129.jsonl"
   ],
   "sessions": [
     "live_webcam_12s",
-    "probe_cam",
     "stream_test129"
   ],
-  "n_frames": 552,
+  "n_frames": 397,
   "n_face_frames": 124,
-  "n_emitted": 86,
+  "n_emitted": 61,
   "n_frames_by_source": {
-    "live": 428,
+    "live": 273,
     "replay": 124
   },
   "warmup_frames_dropped_per_session": 5,

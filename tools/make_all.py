@@ -57,12 +57,15 @@ def main() -> None:
         (["tools/near_dups.py"], "S1.4 dHash near-duplicates"),
         (["tools/number_check.py"], "number check"),
     ]
+    # canonical latency sessions used in the report (the exploratory probe runs are not included)
+    CANON = ["live_webcam_12s", "stream_test129"]
     logs = sorted((ROOT / "logs").glob("latency_*.jsonl"))
-    if logs:
-        sessions = ",".join(sorted({p.stem.replace("latency_", "") for p in logs}))
-        quick.insert(4, (["tools/latency_summary.py", "--sessions", sessions, "--warmup", "5"], "P8 latency summary"))
+    present = [p.stem.replace("latency_", "") for p in logs]
+    use = [s for s in CANON if s in present]
+    if use:
+        quick.insert(4, (["tools/latency_summary.py", "--sessions", ",".join(use), "--warmup", "5"], "P8 latency summary"))
     else:
-        print("[skip] latency_summary: no logs/latency_*.jsonl found")
+        print("[skip] latency_summary: canonical logs not found")
 
     for cmd, label in quick:
         run(cmd, label)

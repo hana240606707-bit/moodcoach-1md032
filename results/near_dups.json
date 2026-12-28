@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-28T17:46:23",
+  "created": "2026-12-28T17:58:35",
   "script": "tools/near_dups.py",
   "method": "dHash 64-bit (9x8 grayscale, horizontal gradient)",
   "threshold_hamming": 6,

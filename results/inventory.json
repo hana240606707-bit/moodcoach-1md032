@@ -1,7 +1,7 @@
 {
   "dataset": "DiffusionFER \u2014 DiffusionEmotion_S (cropped), 3-class subset",
   "source_manifest": "C:\\Users\\Ruiji Huang\\Documents\\1MD032\\assignment1\\output\\task2\\manifest.csv",
-  "created": "2026-12-28T17:44:54",
+  "created": "2026-12-28T17:57:14",
   "script": "perception/dataset_inventory.py",
   "split_inherited_from": "Assignment 1 Task 2 manifest (train_test_split, seed 42, stratified)",
   "seed": 42,

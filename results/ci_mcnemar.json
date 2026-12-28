@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-28T17:46:20",
+  "created": "2026-12-28T17:58:31",
   "script": "tools/stats_ci.py",
   "note": "frozen models, no refit; bootstrap CI 95% percentile; McNemar exact two-sided",
   "diffusionfer_test": {

@@ -1,5 +1,5 @@
 stage,n,mean_ms,median_ms,p95_ms,p99_ms,min_ms,max_ms
-detect (all frames),552,19.89,20.39,29.13,30.89,7.59,32.42
+detect (all frames),397,19.54,20.65,29.63,31.02,7.59,32.42
 classify (face frames),124,4.21,3.79,5.78,6.38,3.45,6.84
 capture->prediction (face frames),124,13.76,13.05,18.07,20.31,11.16,21.52
-capture->event emit (emitted frames),86,21.71,20.92,29.05,29.8,11.44,30.39
+capture->event emit (emitted frames),61,22.28,21.63,29.15,29.97,11.44,30.39
