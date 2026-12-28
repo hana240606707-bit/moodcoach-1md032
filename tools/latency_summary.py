@@ -30,16 +30,17 @@ CLASSES = ["happy", "neutral", "angry"]
 def stats(vals):
     v = np.asarray(vals, dtype=float)
     if len(v) == 0:
-        return {"n": 0, "mean_ms": None, "median_ms": None, "p95_ms": None, "min_ms": None, "max_ms": None}
+        return {"n": 0, "mean_ms": None, "median_ms": None, "p95_ms": None, "p99_ms": None, "min_ms": None, "max_ms": None}
     return {"n": int(len(v)), "mean_ms": round(float(v.mean()), 2), "median_ms": round(float(np.median(v)), 2),
-            "p95_ms": round(float(np.percentile(v, 95)), 2), "min_ms": round(float(v.min()), 2),
-            "max_ms": round(float(v.max()), 2)}
+            "p95_ms": round(float(np.percentile(v, 95)), 2), "p99_ms": round(float(np.percentile(v, 99)), 2),
+            "min_ms": round(float(v.min()), 2), "max_ms": round(float(v.max()), 2)}
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pattern", default=str(ROOT / "logs" / "latency_*.jsonl"))
     ap.add_argument("--sessions", default="", help="comma-separated session ids (default: all found)")
+    ap.add_argument("--warmup", type=int, default=0, help="drop the first N frames of each session (GPU warm-up)")
     args = ap.parse_args()
 
     files = sorted(glob.glob(args.pattern))
@@ -54,6 +55,9 @@ def main() -> None:
     if not rows:
         raise SystemExit("no latency logs found")
     df = pd.DataFrame(rows)
+    if args.warmup and "session" in df:
+        df = df.sort_values(["session", "frame_id"]).reset_index(drop=True)
+        df = df[df.groupby("session").cumcount() >= args.warmup].reset_index(drop=True)
 
     out_rows = [
         {"stage": "detect (all frames)", **stats(df["dt_detect_ms"].dropna())},
@@ -61,7 +65,7 @@ def main() -> None:
         {"stage": "capture->prediction (face frames)", **stats(df.loc[df["face"], "dt_total_ms"].dropna())},
         {"stage": "capture->event emit (emitted frames)", **stats(df.loc[df["emitted"], "dt_total_ms"].dropna())},
     ]
-    out = pd.DataFrame(out_rows)[["stage", "n", "mean_ms", "median_ms", "p95_ms", "min_ms", "max_ms"]]
+    out = pd.DataFrame(out_rows)[["stage", "n", "mean_ms", "median_ms", "p95_ms", "p99_ms", "min_ms", "max_ms"]]
     out.to_csv(ROOT / "results" / "latency_perception_stage.csv", index=False)
 
     meta = {"created": datetime.now().isoformat(timespec="seconds"), "script": "tools/latency_summary.py",
@@ -70,6 +74,7 @@ def main() -> None:
             "n_frames": int(len(df)), "n_face_frames": int(df["face"].sum()),
             "n_emitted": int(df["emitted"].sum()),
             "n_frames_by_source": {k: int(v) for k, v in df["source"].value_counts().items()},
+            "warmup_frames_dropped_per_session": args.warmup,
             "note": "perception stage only; full Metric 2 (frame -> Furhat speech onset) pending the B-group pipeline"}
     (ROOT / "results" / "latency_perception_stage.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 

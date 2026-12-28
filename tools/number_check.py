@@ -54,6 +54,7 @@ def to_strings(values: set) -> set:
         else:
             for fmt in (".4f", ".3f", ".2f", ".1f"):
                 s.add(format(v, fmt))
+                s.add(format(abs(v), fmt))       # "-0.054" also matches the token "0.054"
             if 0 <= v <= 1:
                 for fmt in (".1f", ".2f", ".0f"):
                     s.add(format(v * 100, fmt))
@@ -95,7 +96,7 @@ def main() -> None:
         bad = sorted({t for t in toks if t not in allowed})
         n_tokens_total += len(toks); bad_total += len(bad)
         lines.append(f"- `{name}`: {len(toks)} numeric tokens, **{len(bad)} not found in results/ or whitelist**: "
-                     + (", ".join(f"`{b}`" for b in bad) if bad else "none ✔"))
+                     + (", ".join(f"`{b}`" for b in bad) if bad else "none OK"))
 
     # ---- cross-checks: table1_test.csv vs offline_test.json
     xchecks = []

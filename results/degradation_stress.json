@@ -1,7 +1,7 @@
 {
   "kind": "degradation proxy on the 129 held-out test images (no human subjects)",
   "model": "checkpoints/final_3class.pt",
-  "created": "2026-12-20T16:17:53",
+  "created": "2026-12-28T17:45:31",
   "script": "perception/stress_test.py",
   "n": 129,
   "conditions": {

@@ -1,0 +1,289 @@
+{
+  "created": "2026-12-28T17:46:20",
+  "script": "tools/stats_ci.py",
+  "note": "frozen models, no refit; bootstrap CI 95% percentile; McNemar exact two-sided",
+  "diffusionfer_test": {
+    "bootstrap": {
+      "n_boot": 10000,
+      "seed": 123,
+      "scheme": "stratified by class, paired (same resample per model)"
+    },
+    "models": {
+      "main": {
+        "point": {
+          "accuracy": 0.9457,
+          "balanced_accuracy": 0.9416,
+          "macro_f1": 0.9358,
+          "per_class_recall": {
+            "happy": 0.9804,
+            "neutral": 0.9245,
+            "angry": 0.92
+          },
+          "confusion": [
+            [
+              50,
+              0,
+              1
+            ],
+            [
+              1,
+              49,
+              3
+            ],
+            [
+              0,
+              2,
+              23
+            ]
+          ]
+        },
+        "ci95": {
+          "accuracy": [
+            0.907,
+            0.9767
+          ],
+          "balanced_accuracy": [
+            0.8896,
+            0.9809
+          ],
+          "macro_f1": [
+            0.8866,
+            0.9773
+          ],
+          "recall_happy": [
+            0.9412,
+            1.0
+          ],
+          "recall_neutral": [
+            0.8491,
+            0.9811
+          ],
+          "recall_angry": [
+            0.8,
+            1.0
+          ]
+        }
+      },
+      "baseline": {
+        "point": {
+          "accuracy": 0.9612,
+          "balanced_accuracy": 0.9469,
+          "macro_f1": 0.9534,
+          "per_class_recall": {
+            "happy": 0.9608,
+            "neutral": 1.0,
+            "angry": 0.88
+          },
+          "confusion": [
+            [
+              49,
+              1,
+              1
+            ],
+            [
+              0,
+              53,
+              0
+            ],
+            [
+              0,
+              3,
+              22
+            ]
+          ]
+        },
+        "ci95": {
+          "accuracy": [
+            0.9225,
+            0.9922
+          ],
+          "balanced_accuracy": [
+            0.8939,
+            0.9869
+          ],
+          "macro_f1": [
+            0.9084,
+            0.9901
+          ],
+          "recall_happy": [
+            0.902,
+            1.0
+          ],
+          "recall_neutral": [
+            1.0,
+            1.0
+          ],
+          "recall_angry": [
+            0.72,
+            1.0
+          ]
+        }
+      }
+    },
+    "delta_first_minus_second": {
+      "accuracy": {
+        "point": -0.0155,
+        "ci95": [
+          -0.0543,
+          0.0155
+        ]
+      },
+      "macro_f1": {
+        "point": -0.0176,
+        "ci95": [
+          -0.0581,
+          0.0215
+        ]
+      }
+    },
+    "mcnemar_exact": {
+      "first_correct_second_wrong": 2,
+      "first_wrong_second_correct": 4,
+      "p_value_two_sided": 0.6875,
+      "method": "exact binomial, two-sided"
+    },
+    "dataset": "DiffusionFER test split (n=129: happy 51, neutral 53, angry 25)"
+  },
+  "fer2013_zeroshot": {
+    "bootstrap": {
+      "n_boot": 10000,
+      "seed": 123,
+      "scheme": "stratified by class, paired (same resample per model)"
+    },
+    "models": {
+      "main": {
+        "point": {
+          "accuracy": 0.5034,
+          "balanced_accuracy": 0.5187,
+          "macro_f1": 0.5013,
+          "per_class_recall": {
+            "happy": 0.4233,
+            "neutral": 0.5807,
+            "angry": 0.5522
+          },
+          "confusion": [
+            [
+              751,
+              441,
+              582
+            ],
+            [
+              91,
+              716,
+              426
+            ],
+            [
+              86,
+              343,
+              529
+            ]
+          ]
+        },
+        "ci95": {
+          "accuracy": [
+            0.488,
+            0.5188
+          ],
+          "balanced_accuracy": [
+            0.5028,
+            0.5346
+          ],
+          "macro_f1": [
+            0.4861,
+            0.5165
+          ],
+          "recall_happy": [
+            0.4002,
+            0.4464
+          ],
+          "recall_neutral": [
+            0.5531,
+            0.6083
+          ],
+          "recall_angry": [
+            0.5209,
+            0.5835
+          ]
+        }
+      },
+      "baseline": {
+        "point": {
+          "accuracy": 0.7407,
+          "balanced_accuracy": 0.7017,
+          "macro_f1": 0.6991,
+          "per_class_recall": {
+            "happy": 0.8416,
+            "neutral": 0.8491,
+            "angry": 0.4144
+          },
+          "confusion": [
+            [
+              1493,
+              219,
+              62
+            ],
+            [
+              104,
+              1047,
+              82
+            ],
+            [
+              155,
+              406,
+              397
+            ]
+          ]
+        },
+        "ci95": {
+          "accuracy": [
+            0.7281,
+            0.7531
+          ],
+          "balanced_accuracy": [
+            0.6879,
+            0.7152
+          ],
+          "macro_f1": [
+            0.6838,
+            0.7139
+          ],
+          "recall_happy": [
+            0.8241,
+            0.8585
+          ],
+          "recall_neutral": [
+            0.8289,
+            0.8686
+          ],
+          "recall_angry": [
+            0.3831,
+            0.4457
+          ]
+        }
+      }
+    },
+    "delta_first_minus_second": {
+      "accuracy": {
+        "point": -0.2373,
+        "ci95": [
+          -0.255,
+          -0.2199
+        ]
+      },
+      "macro_f1": {
+        "point": -0.1978,
+        "ci95": [
+          -0.2168,
+          -0.1789
+        ]
+      }
+    },
+    "mcnemar_exact": {
+      "first_correct_second_wrong": 347,
+      "first_wrong_second_correct": 1288,
+      "p_value_two_sided": 0.0,
+      "method": "exact binomial, two-sided"
+    },
+    "dataset": "FER-2013 test, 3-class subset (n=3,965: happy 1,774, neutral 1,233, angry 958)"
+  }
+}

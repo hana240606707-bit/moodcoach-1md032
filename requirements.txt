@@ -1,0 +1,20 @@
+# MoodCoach A-group — core dependencies (versions from the 1MD032 venv, Python 3.12)
+# torch/torchvision: install with the CUDA wheel matching your driver (this venv: cu126)
+#   pip install torch==2.9.0 torchvision==0.24.0 --index-url https://download.pytorch.org/whl/cu126
+# other packages:
+torch==2.9.0
+torchvision==0.24.0
+numpy==1.26.4
+pandas==2.3.3
+scikit-learn==1.7.2
+scipy==1.13.1
+matplotlib==3.10.1
+opencv-python==4.11.0.86
+Pillow==13.0.0
+openface-test==0.1.26
+transformers==4.57.1
+huggingface-hub==0.36.2
+imageio==2.34.2
+tqdm==4.70.1
+pyzmq==27.3.0
+# optional (LaTeX report, done by B-group): tectonic (portable exe) — not a pip package

@@ -1,6 +1,6 @@
 {
   "check": "OpenFace FaceDetector (RetinaFace MobileNet-0.25) on the 866 cropped DiffusionFER images",
-  "created": "2026-12-20T14:52:16",
+  "created": "2026-12-28T17:45:13",
   "script": "perception/detect_check.py",
   "weights": "C:\\Users\\Ruiji Huang\\Documents\\1MD032\\assignment0\\weights\\Alignment_RetinaFace.pth",
   "device": "cuda",
@@ -59,5 +59,5 @@
   ],
   "decision_rule": "if overall detection rate >= 95 % -> use the released crops directly as model input",
   "decision": "USE_RELEASED_CROPS",
-  "elapsed_sec": 8.8
+  "elapsed_sec": 14.7
 }

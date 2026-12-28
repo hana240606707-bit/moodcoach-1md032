@@ -55,3 +55,23 @@ Data root for the paths in `splits.csv`: `C:\Users\Ruiji Huang\Documents\1MD032\
 - `docs/realfaces_validation.md` — FER-2013 zero-shot (main 0.501 vs baseline 0.699 macro-F1) + severity grid
 - `docs/evaluation_protocol.md` §4 amended (v1.1) with changelog entry
 - `results/A2_RESULTS_v1.2.md` summary (tag `v1.2-realfaces`)
+
+## Reproduce (S1.3)
+
+Environment: Python 3.12, versions pinned in `requirements.txt` (torch cu126 wheels — see the comment at the top).
+
+```powershell
+python tools\make_all.py            # quick deterministic chain (~3-5 min):
+                                    # inventory -> detect_check -> eval(val dry run) -> stress proxy
+                                    # -> latency_summary(--warmup 5) -> table1 (+CI) -> stats_ci
+                                    # -> near_dups -> number_check -> unit tests
+python tools\make_all.py --full     # ALSO retrains models and re-runs the one-shot test:
+                                    # extract_dino -> train_baseline -> train_main -> evaluate(test) -> realfaces_eval
+```
+
+Key artefacts: `results/offline_test.json` + `table1_test_with_ci.csv` (CI) · `results/ci_mcnemar.json` ·
+`results/latency_perception_stage.csv` (p99, warm-up excluded) · `results/near_dups.json` ·
+`results/realfaces_zeroshot.json` + `realfaces_severity.json` · `docs/number_check_report.md`.
+
+Note: `make_all.py --full` overwrites the checkpoint and the frozen results (same seeds, but GPU training is not
+bit-deterministic) — the frozen reference remains the git tag `v1.0-results` (and `v1.2-realfaces`).

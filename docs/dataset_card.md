@@ -68,7 +68,7 @@ Run: `perception/detect_check.py` → `results/detect_check.json`, `data/manifes
 | Identity / prompt / source metadata in the release | **None** → cannot do an identity-grouped split (stated limitation) |
 | Exact duplicates (MD5) | **0** duplicate groups among the 866 (also 0 among all 1,289) |
 | Filename-prefix grouping (`<prefix>_<n>.png`) | 1 prefix shared across classes: `qqqqqqqq` → `angry/qqqqqqqq_6.png`, `neutral/qqqqqqqq_0.png` — **different files, different MD5** → not a duplicate |
-| Near-duplicate check (dHash / perceptual) | not run (optional; pending) |
+| Near-duplicate check (dHash 64-bit, Hamming <= 6) | 298 pairs flagged (130 cross-split); visual check: same-looking faces (same prompt), not identical images. Convergent DINO-cosine check: 24 pairs >= 0.95 (7 cross-split), 990 pairs >= 0.90 (455 cross-split) -> **same-looking-face leakage across splits cannot be excluded** (no prompt/identity metadata) |
 
 ## 6. Known limitations / biases
 

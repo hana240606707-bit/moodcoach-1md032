@@ -20,6 +20,8 @@
 Confusion, main (rows true → cols pred, happy/neutral/angry): `[[751, 441, 582], [91, 716, 426], [86, 343, 529]]`
 Confusion, baseline: `[[1493, 219, 62], [104, 1047, 82], [155, 406, 397]]`
 
+95% bootstrap CI (10,000 resamples): main accuracy 0.488–0.519, macro-F1 0.486–0.517; baseline accuracy 0.728–0.753, macro-F1 0.684–0.714. Paired accuracy difference (main − baseline) −0.237 [−0.255, −0.220]; McNemar exact p < 1e-6.
+
 **Reading.** In distribution (DiffusionFER test, Table 1) the CNN and the frozen probe are within 0.017 macro-F1
 (0.936 vs 0.953). On real faces the fine-tuned CNN collapses to 0.501, while the frozen DINOv3 probe keeps 0.699.
 The frozen foundation features are dramatically more robust out of domain — this is the quantitative version of the

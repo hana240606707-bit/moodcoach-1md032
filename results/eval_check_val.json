@@ -6,9 +6,9 @@
     "neutral": 52,
     "angry": 27
   },
-  "created": "2026-12-20T15:04:10",
+  "created": "2026-12-28T17:45:21",
   "script": "perception/evaluate.py",
-  "git_commit": null,
+  "git_commit": "246d604",
   "usable_rows_rule": "manifest_3class.csv face_found == True (n=861)",
   "main_resnet18_finetuned": {
     "accuracy": 0.9302,
