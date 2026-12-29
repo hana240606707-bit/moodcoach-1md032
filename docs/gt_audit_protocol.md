@@ -29,3 +29,9 @@ label itself? We audit a stratified sample of the 3-class subset with two indepe
 one or two sentences: "two blind raters reproduced the dataset label for X % (rater 1) / Y % (rater 2) of the
 sample (Cohen's κ = …), i.e. the synthetic-prompt labels are/are not a reliable ground truth; the disagreement
 cases are mostly …".
+
+
+## Update — option D adopted: machine rater (no human raters)
+The two-rater sheet is kept for optional later use. The audit reported in the report is the machine-rater
+variant: OpenFace MTL (Lab 1 `MTL_backbone.pth`) on the same 205 items → `tools/gt_audit_mtl.py` →
+`results/gt_audit_mtl.json` (agreement 0.835 restricted 3-class; no Cohen's κ because a single rater).

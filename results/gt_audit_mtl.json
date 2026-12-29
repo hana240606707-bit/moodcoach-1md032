@@ -1,0 +1,1493 @@
+{
+  "created": "2026-12-29T14:40:41",
+  "script": "tools/gt_audit_mtl.py",
+  "rater": "OpenFace MultitaskPredictor (MTL_backbone.pth, 8 classes) \u2014 machine rater, independent of DiffusionFER training",
+  "map_8_to_3": {
+    "happy": "happy",
+    "neutral": "neutral",
+    "angry": "angry"
+  },
+  "n_audit_sample": 200,
+  "agreement_restricted_3class": 0.835,
+  "top1_3class_agreement": 0.625,
+  "fraction_top1_outside_3classes": 0.31,
+  "mean_prob_of_dataset_label_restricted": 0.7622,
+  "per_class": {
+    "happy": {
+      "n": 67,
+      "agreement_restricted": 0.9552,
+      "top1_3class_agreement": 0.8657
+    },
+    "neutral": {
+      "n": 67,
+      "agreement_restricted": 0.806,
+      "top1_3class_agreement": 0.5224
+    },
+    "angry": {
+      "n": 66,
+      "agreement_restricted": 0.7424,
+      "top1_3class_agreement": 0.4848
+    }
+  },
+  "confusion_dataset_x_restricted": {
+    "happy": {
+      "happy": 64,
+      "neutral": 2,
+      "angry": 0
+    },
+    "neutral": {
+      "happy": 1,
+      "neutral": 54,
+      "angry": 17
+    },
+    "angry": {
+      "happy": 2,
+      "neutral": 11,
+      "angry": 49
+    }
+  },
+  "top1_distribution": {
+    "happy": 58,
+    "neutral": 42,
+    "angry": 38,
+    "sad": 18,
+    "surprise": 18,
+    "contempt": 13,
+    "disgust": 12,
+    "fear": 1
+  },
+  "excluded_nonface_items": [
+    {
+      "item_id": "A201",
+      "label": "angry",
+      "mtl_top1": "disgust",
+      "restricted_pred": "angry"
+    },
+    {
+      "item_id": "A202",
+      "label": "happy",
+      "mtl_top1": "angry",
+      "restricted_pred": "angry"
+    },
+    {
+      "item_id": "A203",
+      "label": "happy",
+      "mtl_top1": "surprise",
+      "restricted_pred": "neutral"
+    },
+    {
+      "item_id": "A204",
+      "label": "neutral",
+      "mtl_top1": "disgust",
+      "restricted_pred": "neutral"
+    },
+    {
+      "item_id": "A205",
+      "label": "happy",
+      "mtl_top1": "surprise",
+      "restricted_pred": "angry"
+    }
+  ],
+  "per_item": [
+    {
+      "item_id": "A001",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "contempt",
+      "prob_dataset_label_restricted": 0.7938
+    },
+    {
+      "item_id": "A002",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9133
+    },
+    {
+      "item_id": "A003",
+      "label": "happy",
+      "restricted_pred": "angry",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.2297
+    },
+    {
+      "item_id": "A004",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9166
+    },
+    {
+      "item_id": "A005",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9016
+    },
+    {
+      "item_id": "A006",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9037
+    },
+    {
+      "item_id": "A007",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9251
+    },
+    {
+      "item_id": "A008",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9028
+    },
+    {
+      "item_id": "A009",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9299
+    },
+    {
+      "item_id": "A010",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9176
+    },
+    {
+      "item_id": "A011",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9111
+    },
+    {
+      "item_id": "A012",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8823
+    },
+    {
+      "item_id": "A013",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8974
+    },
+    {
+      "item_id": "A014",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.894
+    },
+    {
+      "item_id": "A015",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.7724
+    },
+    {
+      "item_id": "A016",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8949
+    },
+    {
+      "item_id": "A017",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9022
+    },
+    {
+      "item_id": "A018",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8875
+    },
+    {
+      "item_id": "A019",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9012
+    },
+    {
+      "item_id": "A020",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8879
+    },
+    {
+      "item_id": "A021",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8946
+    },
+    {
+      "item_id": "A022",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "contempt",
+      "prob_dataset_label_restricted": 0.8721
+    },
+    {
+      "item_id": "A023",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9089
+    },
+    {
+      "item_id": "A024",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8995
+    },
+    {
+      "item_id": "A025",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8971
+    },
+    {
+      "item_id": "A026",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9116
+    },
+    {
+      "item_id": "A027",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8903
+    },
+    {
+      "item_id": "A028",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9193
+    },
+    {
+      "item_id": "A029",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8523
+    },
+    {
+      "item_id": "A030",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9019
+    },
+    {
+      "item_id": "A031",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9029
+    },
+    {
+      "item_id": "A032",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8858
+    },
+    {
+      "item_id": "A033",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9109
+    },
+    {
+      "item_id": "A034",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9075
+    },
+    {
+      "item_id": "A035",
+      "label": "happy",
+      "restricted_pred": "angry",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.3164
+    },
+    {
+      "item_id": "A036",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.781
+    },
+    {
+      "item_id": "A037",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "contempt",
+      "prob_dataset_label_restricted": 0.7988
+    },
+    {
+      "item_id": "A038",
+      "label": "happy",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.1432
+    },
+    {
+      "item_id": "A039",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.787
+    },
+    {
+      "item_id": "A040",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9025
+    },
+    {
+      "item_id": "A041",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8982
+    },
+    {
+      "item_id": "A042",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8888
+    },
+    {
+      "item_id": "A043",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8939
+    },
+    {
+      "item_id": "A044",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9106
+    },
+    {
+      "item_id": "A045",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "contempt",
+      "prob_dataset_label_restricted": 0.4715
+    },
+    {
+      "item_id": "A046",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8768
+    },
+    {
+      "item_id": "A047",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8741
+    },
+    {
+      "item_id": "A048",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8987
+    },
+    {
+      "item_id": "A049",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8821
+    },
+    {
+      "item_id": "A050",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "contempt",
+      "prob_dataset_label_restricted": 0.7382
+    },
+    {
+      "item_id": "A051",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8932
+    },
+    {
+      "item_id": "A052",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8804
+    },
+    {
+      "item_id": "A053",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9067
+    },
+    {
+      "item_id": "A054",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8995
+    },
+    {
+      "item_id": "A055",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9176
+    },
+    {
+      "item_id": "A056",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8991
+    },
+    {
+      "item_id": "A057",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9343
+    },
+    {
+      "item_id": "A058",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8899
+    },
+    {
+      "item_id": "A059",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8767
+    },
+    {
+      "item_id": "A060",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8977
+    },
+    {
+      "item_id": "A061",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9169
+    },
+    {
+      "item_id": "A062",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8832
+    },
+    {
+      "item_id": "A063",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8437
+    },
+    {
+      "item_id": "A064",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8866
+    },
+    {
+      "item_id": "A065",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8917
+    },
+    {
+      "item_id": "A066",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.9061
+    },
+    {
+      "item_id": "A067",
+      "label": "happy",
+      "restricted_pred": "happy",
+      "mtl_top1": "happy",
+      "prob_dataset_label_restricted": 0.8781
+    },
+    {
+      "item_id": "A068",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.8231
+    },
+    {
+      "item_id": "A069",
+      "label": "neutral",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.1384
+    },
+    {
+      "item_id": "A070",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.8051
+    },
+    {
+      "item_id": "A071",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.9242
+    },
+    {
+      "item_id": "A072",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.8985
+    },
+    {
+      "item_id": "A073",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.8929
+    },
+    {
+      "item_id": "A074",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.9011
+    },
+    {
+      "item_id": "A075",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.7539
+    },
+    {
+      "item_id": "A076",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.7526
+    },
+    {
+      "item_id": "A077",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "contempt",
+      "prob_dataset_label_restricted": 0.7163
+    },
+    {
+      "item_id": "A078",
+      "label": "neutral",
+      "restricted_pred": "angry",
+      "mtl_top1": "contempt",
+      "prob_dataset_label_restricted": 0.3466
+    },
+    {
+      "item_id": "A079",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.7818
+    },
+    {
+      "item_id": "A080",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.8934
+    },
+    {
+      "item_id": "A081",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.6003
+    },
+    {
+      "item_id": "A082",
+      "label": "neutral",
+      "restricted_pred": "happy",
+      "mtl_top1": "contempt",
+      "prob_dataset_label_restricted": 0.3668
+    },
+    {
+      "item_id": "A083",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.6891
+    },
+    {
+      "item_id": "A084",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.9347
+    },
+    {
+      "item_id": "A085",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.9358
+    },
+    {
+      "item_id": "A086",
+      "label": "neutral",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.0145
+    },
+    {
+      "item_id": "A087",
+      "label": "neutral",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.1256
+    },
+    {
+      "item_id": "A088",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.8292
+    },
+    {
+      "item_id": "A089",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.8874
+    },
+    {
+      "item_id": "A090",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.8715
+    },
+    {
+      "item_id": "A091",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.897
+    },
+    {
+      "item_id": "A092",
+      "label": "neutral",
+      "restricted_pred": "angry",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.4707
+    },
+    {
+      "item_id": "A093",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.9279
+    },
+    {
+      "item_id": "A094",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.9255
+    },
+    {
+      "item_id": "A095",
+      "label": "neutral",
+      "restricted_pred": "angry",
+      "mtl_top1": "contempt",
+      "prob_dataset_label_restricted": 0.1751
+    },
+    {
+      "item_id": "A096",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.9512
+    },
+    {
+      "item_id": "A097",
+      "label": "neutral",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.4007
+    },
+    {
+      "item_id": "A098",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.6678
+    },
+    {
+      "item_id": "A099",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.6702
+    },
+    {
+      "item_id": "A100",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.8705
+    },
+    {
+      "item_id": "A101",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.57
+    },
+    {
+      "item_id": "A102",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.8094
+    },
+    {
+      "item_id": "A103",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.8473
+    },
+    {
+      "item_id": "A104",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.9293
+    },
+    {
+      "item_id": "A105",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "contempt",
+      "prob_dataset_label_restricted": 0.6696
+    },
+    {
+      "item_id": "A106",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.7038
+    },
+    {
+      "item_id": "A107",
+      "label": "neutral",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.0334
+    },
+    {
+      "item_id": "A108",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.9169
+    },
+    {
+      "item_id": "A109",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.8727
+    },
+    {
+      "item_id": "A110",
+      "label": "neutral",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.3911
+    },
+    {
+      "item_id": "A111",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.8398
+    },
+    {
+      "item_id": "A112",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "contempt",
+      "prob_dataset_label_restricted": 0.6063
+    },
+    {
+      "item_id": "A113",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "contempt",
+      "prob_dataset_label_restricted": 0.4853
+    },
+    {
+      "item_id": "A114",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.9005
+    },
+    {
+      "item_id": "A115",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.931
+    },
+    {
+      "item_id": "A116",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.8706
+    },
+    {
+      "item_id": "A117",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.9272
+    },
+    {
+      "item_id": "A118",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.828
+    },
+    {
+      "item_id": "A119",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.8923
+    },
+    {
+      "item_id": "A120",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.8808
+    },
+    {
+      "item_id": "A121",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.9012
+    },
+    {
+      "item_id": "A122",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.9071
+    },
+    {
+      "item_id": "A123",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.8378
+    },
+    {
+      "item_id": "A124",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.9167
+    },
+    {
+      "item_id": "A125",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.8274
+    },
+    {
+      "item_id": "A126",
+      "label": "neutral",
+      "restricted_pred": "happy",
+      "mtl_top1": "contempt",
+      "prob_dataset_label_restricted": 0.0861
+    },
+    {
+      "item_id": "A127",
+      "label": "neutral",
+      "restricted_pred": "angry",
+      "mtl_top1": "disgust",
+      "prob_dataset_label_restricted": 0.1122
+    },
+    {
+      "item_id": "A128",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.8508
+    },
+    {
+      "item_id": "A129",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.8973
+    },
+    {
+      "item_id": "A130",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.853
+    },
+    {
+      "item_id": "A131",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.7733
+    },
+    {
+      "item_id": "A132",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.5824
+    },
+    {
+      "item_id": "A133",
+      "label": "neutral",
+      "restricted_pred": "angry",
+      "mtl_top1": "disgust",
+      "prob_dataset_label_restricted": 0.0633
+    },
+    {
+      "item_id": "A134",
+      "label": "neutral",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.8235
+    },
+    {
+      "item_id": "A135",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9943
+    },
+    {
+      "item_id": "A136",
+      "label": "angry",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.1915
+    },
+    {
+      "item_id": "A137",
+      "label": "angry",
+      "restricted_pred": "neutral",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.2088
+    },
+    {
+      "item_id": "A138",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9963
+    },
+    {
+      "item_id": "A139",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.8948
+    },
+    {
+      "item_id": "A140",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "disgust",
+      "prob_dataset_label_restricted": 0.9211
+    },
+    {
+      "item_id": "A141",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9904
+    },
+    {
+      "item_id": "A142",
+      "label": "angry",
+      "restricted_pred": "neutral",
+      "mtl_top1": "sad",
+      "prob_dataset_label_restricted": 0.0926
+    },
+    {
+      "item_id": "A143",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9952
+    },
+    {
+      "item_id": "A144",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9904
+    },
+    {
+      "item_id": "A145",
+      "label": "angry",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.0724
+    },
+    {
+      "item_id": "A146",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9938
+    },
+    {
+      "item_id": "A147",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "fear",
+      "prob_dataset_label_restricted": 0.8912
+    },
+    {
+      "item_id": "A148",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "disgust",
+      "prob_dataset_label_restricted": 0.9894
+    },
+    {
+      "item_id": "A149",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "disgust",
+      "prob_dataset_label_restricted": 0.9623
+    },
+    {
+      "item_id": "A150",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.9012
+    },
+    {
+      "item_id": "A151",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9705
+    },
+    {
+      "item_id": "A152",
+      "label": "angry",
+      "restricted_pred": "neutral",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.4614
+    },
+    {
+      "item_id": "A153",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "disgust",
+      "prob_dataset_label_restricted": 0.8406
+    },
+    {
+      "item_id": "A154",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "disgust",
+      "prob_dataset_label_restricted": 0.9444
+    },
+    {
+      "item_id": "A155",
+      "label": "angry",
+      "restricted_pred": "neutral",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.1696
+    },
+    {
+      "item_id": "A156",
+      "label": "angry",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.0853
+    },
+    {
+      "item_id": "A157",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.7533
+    },
+    {
+      "item_id": "A158",
+      "label": "angry",
+      "restricted_pred": "neutral",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.2391
+    },
+    {
+      "item_id": "A159",
+      "label": "angry",
+      "restricted_pred": "neutral",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.192
+    },
+    {
+      "item_id": "A160",
+      "label": "angry",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.1417
+    },
+    {
+      "item_id": "A161",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9909
+    },
+    {
+      "item_id": "A162",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "disgust",
+      "prob_dataset_label_restricted": 0.875
+    },
+    {
+      "item_id": "A163",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.7688
+    },
+    {
+      "item_id": "A164",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9957
+    },
+    {
+      "item_id": "A165",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9907
+    },
+    {
+      "item_id": "A166",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.99
+    },
+    {
+      "item_id": "A167",
+      "label": "angry",
+      "restricted_pred": "neutral",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.1219
+    },
+    {
+      "item_id": "A168",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9861
+    },
+    {
+      "item_id": "A169",
+      "label": "angry",
+      "restricted_pred": "neutral",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.2547
+    },
+    {
+      "item_id": "A170",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9957
+    },
+    {
+      "item_id": "A171",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9959
+    },
+    {
+      "item_id": "A172",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.6719
+    },
+    {
+      "item_id": "A173",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.6754
+    },
+    {
+      "item_id": "A174",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9307
+    },
+    {
+      "item_id": "A175",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9897
+    },
+    {
+      "item_id": "A176",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9893
+    },
+    {
+      "item_id": "A177",
+      "label": "angry",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.0726
+    },
+    {
+      "item_id": "A178",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "disgust",
+      "prob_dataset_label_restricted": 0.889
+    },
+    {
+      "item_id": "A179",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9814
+    },
+    {
+      "item_id": "A180",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9919
+    },
+    {
+      "item_id": "A181",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9948
+    },
+    {
+      "item_id": "A182",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.985
+    },
+    {
+      "item_id": "A183",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9729
+    },
+    {
+      "item_id": "A184",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9525
+    },
+    {
+      "item_id": "A185",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9325
+    },
+    {
+      "item_id": "A186",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.8786
+    },
+    {
+      "item_id": "A187",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.922
+    },
+    {
+      "item_id": "A188",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "disgust",
+      "prob_dataset_label_restricted": 0.9325
+    },
+    {
+      "item_id": "A189",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9566
+    },
+    {
+      "item_id": "A190",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9629
+    },
+    {
+      "item_id": "A191",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.9868
+    },
+    {
+      "item_id": "A192",
+      "label": "angry",
+      "restricted_pred": "neutral",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.1772
+    },
+    {
+      "item_id": "A193",
+      "label": "angry",
+      "restricted_pred": "neutral",
+      "mtl_top1": "neutral",
+      "prob_dataset_label_restricted": 0.0903
+    },
+    {
+      "item_id": "A194",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.8821
+    },
+    {
+      "item_id": "A195",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "angry",
+      "prob_dataset_label_restricted": 0.8688
+    },
+    {
+      "item_id": "A196",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.4784
+    },
+    {
+      "item_id": "A197",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "disgust",
+      "prob_dataset_label_restricted": 0.9761
+    },
+    {
+      "item_id": "A198",
+      "label": "angry",
+      "restricted_pred": "angry",
+      "mtl_top1": "disgust",
+      "prob_dataset_label_restricted": 0.9436
+    },
+    {
+      "item_id": "A199",
+      "label": "angry",
+      "restricted_pred": "neutral",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.2398
+    },
+    {
+      "item_id": "A200",
+      "label": "angry",
+      "restricted_pred": "neutral",
+      "mtl_top1": "surprise",
+      "prob_dataset_label_restricted": 0.0983
+    }
+  ]
+}

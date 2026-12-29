@@ -37,10 +37,29 @@ Files: `results/calibration.json`, `calibration_reliability.png`, `risk_coverage
 - mean confidence: correct 0.984 vs errors 0.803 (confidence is informative → supports the reject/unknown design).
 Files: `results/error_analysis.json`, `error_examples.png`, `gradcam_examples.png`.
 
-## S2.5 — GT reliability audit (prepared; waiting for the two raters)
-- sample: 200 stratified (happy 67, neutral 67, angry 66; seed 42) + 5 excluded non-face = 205 items.
-- `results/gt_audit_sheet.csv` (analyst), `gt_audit_blind.csv` (raters, no label column), `gt_audit_gallery.html`.
-- protocol `docs/gt_audit_protocol.md`; after rating: `python tools/gt_audit_kappa.py` → `results/gt_audit_kappa.json`.
+## S2.5 — GT reliability audit (machine-rater variant, option D)
+Human two-rater sheets exist (`results/gt_audit_sheet.csv`, `gt_audit_blind.csv`, `gt_audit_gallery.html`,
+`tools/gt_audit_kappa.py`) but were not filled; instead an **independent machine rater** was used:
+the OpenFace **MTL** emotion model (Lab 1 `MTL_backbone.pth`, 8 classes; never trained on DiffusionFER) on the
+205-item audit sample (200 stratified + 5 excluded non-face).
+
+| quantity | value |
+|---|---|
+| agreement with the dataset label (restricted to 3 classes) | **0.835** |
+| top-1 (8-class) agreement | 0.625 |
+| top-1 falls outside {happy, neutral, angry} | 0.310 (sad 18, surprise 18, contempt 13, disgust 12, fear 1) |
+| per-class restricted agreement | happy 0.955 (64/67) · neutral 0.806 (54/67) · angry 0.742 (49/66) |
+| mean restricted probability of the dataset label | 0.762 |
+
+Confusion (dataset label × MTL restricted prediction): happy 64/1/2 · neutral 2/54/11 · angry 0/17/49
+(angry↔neutral is the main disagreement family, as in our own models).
+
+Reading: an independent off-the-shelf emotion model agrees with the DiffusionFER label for 83.5 % of the
+audit sample (happy 96 %, neutral 81 %, angry 74 %) → the prompt-based ground truth is largely plausible but
+not clean; about one in six labels is read differently by an independent model, concentrated on angry↔neutral.
+Caveat: MTL is a model, not a human rater (no κ); it also has its own biases (31 % of its top-1 classes are
+outside the 3-class set).
+Files: `results/gt_audit_mtl.json`, `tools/gt_audit_mtl.py`.
 
 ## S3.1 — TTA (h-flip, test only, frozen models)
 - main macro-F1 0.9358 → **0.9449**; baseline 0.9534 → **0.9597** (accuracy 0.969).
