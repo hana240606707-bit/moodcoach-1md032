@@ -81,3 +81,9 @@ bit-deterministic) — the frozen reference remains the git tag `v1.0-results` (
 `perception/error_analysis.py` (Grad-CAM) · `tools/gt_audit.py` + `tools/gt_audit_kappa.py` (GT audit) ·
 `perception/tta_ensemble.py` · `perception/finetune_dinov3.py` + `finetune_dinov3_ood.py` ·
 `perception/align.py` + `perception/align_eval.py` → summary in `docs/S2_S3_results.md`
+
+## Sprint 4 — pipeline / engineering
+`perception/face_select.py` (multi-face + IoU tracker) · `perception/live.py --pub tcp://127.0.0.1:5555` (ZMQ PUB) ·
+`tests/test_face_selection.py`, `test_inventory.py`, `test_evaluate_consistency.py`, `test_live_replay.py` ·
+`.github/workflows/tests.yml` (CI) · `tools/detector_compare.py` (RetinaFace vs YuNet) · `tools/cpu_bench.py` (CPU fallback) ·
+summary in `docs/S4_results.md`.

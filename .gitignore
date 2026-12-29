@@ -2,3 +2,5 @@ checkpoints/
 __pycache__/
 *.pyc
 logs/
+data/aligned_224/
+models/

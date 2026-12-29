@@ -1,0 +1,27 @@
+{
+  "created": "2026-12-29T14:52:47",
+  "script": "tools/cpu_bench.py",
+  "note": "perception pipeline on 224x224-referenced test images (face crops); CPU time via time.process_time",
+  "cpu": {
+    "device": "cpu",
+    "n_frames": 30,
+    "wall_ms_per_frame_mean": 37.78,
+    "wall_ms_detect_mean": 19.66,
+    "wall_ms_classify_mean": 18.12,
+    "wall_fps_throughput": 26.5,
+    "cpu_ms_per_frame_mean": 117.71,
+    "cpu_pct_of_one_core_at_5Hz": 58.9,
+    "cpu_pct_of_one_core_at_25Hz": 294.3
+  },
+  "cuda": {
+    "device": "cuda",
+    "n_frames": 30,
+    "wall_ms_per_frame_mean": 24.61,
+    "wall_ms_detect_mean": 18.59,
+    "wall_ms_classify_mean": 6.02,
+    "wall_fps_throughput": 40.6,
+    "cpu_ms_per_frame_mean": 23.96,
+    "cpu_pct_of_one_core_at_5Hz": 12.0,
+    "cpu_pct_of_one_core_at_25Hz": 59.9
+  }
+}

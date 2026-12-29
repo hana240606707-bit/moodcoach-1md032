@@ -38,6 +38,7 @@ sys.path.insert(0, str(ROOT / "perception"))
 
 from shared.contract import EmotionEvent  # noqa: E402
 from smoothing import Smoother  # noqa: E402
+from face_select import select_face  # noqa: E402
 
 A1 = Path(r"C:\Users\Ruiji Huang\Documents\1MD032\assignment1")
 WEIGHTS = Path(r"C:\Users\Ruiji Huang\Documents\1MD032\assignment0\weights\Alignment_RetinaFace.pth")
@@ -169,6 +170,7 @@ def main() -> None:
     ap.add_argument("--session", default=None)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--display", action="store_true")
+    ap.add_argument("--pub", default=None, help="optional ZMQ PUB address, e.g. tcp://127.0.0.1:5555")
     args = ap.parse_args()
 
     session = args.session or datetime.now().strftime("s%Y%m%d-%H%M%S")
@@ -194,6 +196,13 @@ def main() -> None:
     t_start = time.time()
     ev_f = open(ev_path, "w", encoding="utf-8")
     lat_f = open(lat_path, "w", encoding="utf-8")
+    pub_sock, zctx = None, None
+    if args.pub:
+        import zmq
+        zctx = zmq.Context(); pub_sock = zctx.socket(zmq.PUB); pub_sock.bind(args.pub)
+        time.sleep(0.3)                      # let SUB subscriptions arrive (ZMQ "slow joiner")
+        print("ZMQ PUB bound on", args.pub, flush=True)
+    prev_box = None
     try:
         for frame, tag in frame_source(args):
             frame_id += 1
@@ -204,19 +213,22 @@ def main() -> None:
             except Exception:
                 dets = None
             p1 = time.perf_counter()
-            bf = best_face(dets)
-            face = bool(bf is not None and bf[0] >= FACE_THRESHOLD)
+            sel = select_face(dets, frame.shape, prev_box, score_min=FACE_THRESHOLD)
+            face = sel is not None
             label, conf = "unknown", 0.0
             box = None
             if face:
-                _, x1, y1, x2, y2 = bf
+                x1, y1, x2, y2 = [int(v) for v in sel["box"]]
                 h, w = frame.shape[:2]
                 x1, y1 = max(0, x1), max(0, y1)
                 x2, y2 = min(w, x2), min(h, y2)
                 box = (x1, y1, x2, y2)
+                prev_box = box
                 crop = frame[y1:y2, x1:x2]
                 if crop.size > 0:
                     label, conf, _ = classify(model, tf, crop, args.device)
+            else:
+                prev_box = None
             p2 = time.perf_counter()
 
             state, sconf, switched = smoother.update(ts_capture, label, conf, face=face)
@@ -226,7 +238,13 @@ def main() -> None:
                 last_emit = ts_capture
                 ev = EmotionEvent(ts=round(ts_capture, 3), seq=seq, session=session, face=face,
                                   emotion=state, confidence=round(float(sconf), 4), source=tag, frame_id=frame_id)
-                ev_f.write(ev.to_json() + "\n")
+                _line = ev.to_json()
+                ev_f.write(_line + "\n")
+                if pub_sock is not None:
+                    try:
+                        pub_sock.send_string(_line)
+                    except Exception:
+                        pass
                 seq += 1
                 n_events += 1
 
@@ -250,6 +268,11 @@ def main() -> None:
                     break
     finally:
         ev_f.close(); lat_f.close()
+        if pub_sock is not None:
+            try:
+                pub_sock.close(0); zctx.term()
+            except Exception:
+                pass
         if args.display:
             cv2.destroyAllWindows()
 
