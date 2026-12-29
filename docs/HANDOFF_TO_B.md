@@ -69,3 +69,17 @@
 - [ ] B confirms the Metric 2 / Metric 3 definitions in `docs/evaluation_protocol.md` v1.1 (no change without changelog)
 - [ ] A tells B where §4 / §7.1–7.3 / §7.5 are and that §7.4 is theirs
 - [ ] B tells A when `t_recv / t_llm_done / t_speech_start` are logged so we can run Metric 2 (~30 min work)
+
+## 5. Practical handoff mechanics (what is in git, what is not)
+
+- **In git** (pushed/tagged): all code, docs, results JSON/CSV/PNG, `data/splits.csv`, `data/manifest_3class.csv`,
+  `results/dino_vits16plus_feats.npy`, `samples/` (example event logs + `samples/sub_demo.py`).
+- **NOT in git** (get separately): `checkpoints/final_3class.pt` (43 MB) — needed to run `live.py`; send via
+  drive link or copy. `data/aligned_224/` (69 MB, regenerable with `perception/align.py`). `logs/` (regenerable).
+  The raw DiffusionFER images are at `…\1MD032\assignment1\data\…` on Ruiji's machine only.
+- **Path constants to change on your machine** (top of `perception/live.py`, `evaluate.py`, `stress_test.py` etc.):
+  `A1 = …\1MD032\assignment1` and `WEIGHTS = …\1MD032\assignment0\weights\Alignment_RetinaFace.pth`.
+- **Smoke test for B2 (30 s):**
+  `python perception/live.py --source split:test --limit 20 --pub tcp://127.0.0.1:5555` in one terminal,
+  `python samples/sub_demo.py 5555` in another -> you should see `EmotionEvent` lines printed.
+  Or simply replay `samples/events_stream_test129.jsonl` / `samples/events_live_webcam_12s.jsonl` (no camera, no data needed).

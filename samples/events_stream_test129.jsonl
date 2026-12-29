@@ -1,0 +1,11 @@
+{"ts": 1797779839.103, "seq": 0, "session": "stream_test129", "face": true, "emotion": "unknown", "confidence": 0.0, "source": "replay", "frame_id": 1}
+{"ts": 1797779839.369, "seq": 1, "session": "stream_test129", "face": true, "emotion": "unknown", "confidence": 0.0, "source": "replay", "frame_id": 2}
+{"ts": 1797779839.57, "seq": 2, "session": "stream_test129", "face": true, "emotion": "unknown", "confidence": 0.0, "source": "replay", "frame_id": 16}
+{"ts": 1797779839.786, "seq": 3, "session": "stream_test129", "face": true, "emotion": "unknown", "confidence": 0.0, "source": "replay", "frame_id": 30}
+{"ts": 1797779840.003, "seq": 4, "session": "stream_test129", "face": true, "emotion": "unknown", "confidence": 0.0, "source": "replay", "frame_id": 45}
+{"ts": 1797779840.217, "seq": 5, "session": "stream_test129", "face": true, "emotion": "unknown", "confidence": 0.0, "source": "replay", "frame_id": 58}
+{"ts": 1797779840.419, "seq": 6, "session": "stream_test129", "face": true, "emotion": "unknown", "confidence": 0.0, "source": "replay", "frame_id": 72}
+{"ts": 1797779840.628, "seq": 7, "session": "stream_test129", "face": true, "emotion": "unknown", "confidence": 0.0, "source": "replay", "frame_id": 85}
+{"ts": 1797779840.836, "seq": 8, "session": "stream_test129", "face": true, "emotion": "unknown", "confidence": 0.0, "source": "replay", "frame_id": 98}
+{"ts": 1797779841.052, "seq": 9, "session": "stream_test129", "face": true, "emotion": "unknown", "confidence": 0.0, "source": "replay", "frame_id": 112}
+{"ts": 1797779841.253, "seq": 10, "session": "stream_test129", "face": true, "emotion": "unknown", "confidence": 0.0, "source": "replay", "frame_id": 126}
