@@ -1,13 +1,6 @@
-# Handoff: A group is done — here's what's left for B
+# Handoff — what's done, what's left, where things are
 
-## How we split the work (in one breath)
-
-- **A (Ruiji) = perception + measurement.** Dataset and splits, the emotion model and its evaluation, the live webcam pipeline (camera → emotion event), and measuring latency / stress tests.
-- **B (the other three) = robot + deliverables.** Furhat dialogue and adaptation, the Gemini wrapper, integration, the rest of the report, slides, demo video, repo link, LaTeX template.
-
-So: everything that runs in Python on the perception side is A. Everything Furhat-facing, plus the writing and presentation, is B.
-
-## What A has already finished
+## What's already done
 
 - **Data.** DiffusionFER, 3 classes (happy / neutral / angry), 861 usable images, split 603 train / 129 val / 129 test. Details are in `docs/dataset_card.md`.
 - **Model + evaluation.** Our ResNet-18: 5-fold CV macro-F1 0.952 ± 0.017, held-out test 0.936 (95% CI 0.887–0.977). A frozen DINOv3 baseline: test 0.953. Calibration, error analysis and a real-face stress test (FER-2013) are done as well.
@@ -16,14 +9,14 @@ So: everything that runs in Python on the perception side is A. Everything Furha
 - **Report text.** Sections 4, 7.1–7.3 and 7.5 are written, plus Table 1 (with 95% CI) and the Table 2 template. Every number in them comes from `results/`.
 - All of it is committed and tagged (latest tag: `v1.6-engineering`).
 
-## What's left for B
+## What's left for you
 
 1. **Furhat side.** Dialogue state machine (5–6 states), Furhat client + gestures, adaptation policy, Gemini wrapper (with timeout + template fallback), and the end-to-end integration.
-2. **Three timestamps.** In your interaction logs, record `t_recv`, `t_llm_done`, `t_speech_start` for each response. Once they exist, I run the full latency metric (N = 20) — that's the last missing bit of Metric 2.
+2. **Three timestamps.** In your interaction logs, record `t_recv`, `t_llm_done`, `t_speech_start` for each response. Once they exist, ping me and I run the full latency metric (N = 20) — that's the last missing bit of Metric 2.
 3. **Dialogue test.** Run the 18 fixed cases → `results/dialogue_test.json` (Metric 3).
 4. **The rest of the report.** Sections 1, 2, 3, 5, 6, 8, 9 and 7.4 (7.4 is a placeholder in `docs/section7_draft.md`). Plus slides, a 2–3 min demo video, the public repo link + README, and the 4-page LaTeX template.
 
-## What's left for A
+## What's left for me
 
 Only the write-up: pulling the newer numbers (CI, CV, calibration, severity, GT audit) into the 4-page report. No more modelling or engineering.
 
